@@ -30,7 +30,7 @@ document.addEventListener('click', event => {
 });
 document.addEventListener('DOMContentLoaded', async () => {
   if (!document.getElementById('productGrid')) return;
-  document.getElementById('dateText').textContent = new Date().toLocaleDateString('id-ID', { dateStyle: 'full' });
+  document.getElementById('dateText').textContent = new Intl.DateTimeFormat('id-ID', { day: '2-digit', month: '2-digit', year: 'numeric' }).format(new Date()).replace(/\//g, '-');
   document.getElementById('searchInput').addEventListener('input', renderProducts);
   document.getElementById('paymentMethods').addEventListener('click', event => { const button = event.target.closest('[data-method]'); if (!button) return; state.method = button.dataset.method; const isCash = state.method === 'Tunai'; document.getElementById('cashForm').classList.toggle('visible', isCash); if (!isCash) { document.getElementById('cashReceived').value = ''; document.getElementById('cashWarning').textContent = ''; } document.querySelectorAll('.pay-btn').forEach(item => item.classList.toggle('active', item === button)); updateCashChange(); });
   document.getElementById('cashReceived').addEventListener('input', updateCashChange);

@@ -27,10 +27,10 @@ const periods = {
 };
 
 let transactions = [
-  { date: '18 Nov 2026', time: '14:30', desc: 'Penjualan Es Pisang Ijo (5 pcs)', cat: 'Penjualan', amount: 150000, type: 'in' },
-  { date: '18 Nov 2026', time: '12:15', desc: 'Beli Pisang Raja', cat: 'Bahan Baku', amount: 120000, type: 'out' },
-  { date: '17 Nov 2026', time: '16:40', desc: 'Beli Cup 100 pcs', cat: 'Kemasan', amount: 50000, type: 'out' },
-  { date: '17 Nov 2026', time: '15:10', desc: 'Penjualan Es Pisang Ijo (8 pcs)', cat: 'Penjualan', amount: 240000, type: 'in' }
+  { date: '18-11-2026', time: '14:30', desc: 'Penjualan Es Pisang Ijo (5 pcs)', cat: 'Penjualan', amount: 150000, type: 'in' },
+  { date: '18-11-2026', time: '12:15', desc: 'Beli Pisang Raja', cat: 'Bahan Baku', amount: 120000, type: 'out' },
+  { date: '17-11-2026', time: '16:40', desc: 'Beli Cup 100 pcs', cat: 'Kemasan', amount: 50000, type: 'out' },
+  { date: '17-11-2026', time: '15:10', desc: 'Penjualan Es Pisang Ijo (8 pcs)', cat: 'Penjualan', amount: 240000, type: 'in' }
 ];
 
 const catColors = ['#1f9d47', '#2fbf5b', '#7dd89a'];
@@ -194,7 +194,7 @@ $('txForm').addEventListener('submit', e => {
   const bulan = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Ags', 'Sep', 'Okt', 'Nov', 'Des'];
 
   transactions.unshift({
-    date: `${now.getDate()} ${bulan[now.getMonth()]} ${now.getFullYear()}`,
+    date: `${String(now.getDate()).padStart(2, '0')}-${String(now.getMonth() + 1).padStart(2, '0')}-${now.getFullYear()}`,
     time: now.toTimeString().slice(0, 5),
     desc: $('fDesc').value.trim(),
     cat, amount, type
@@ -219,7 +219,7 @@ $('txForm').addEventListener('submit', e => {
   const hari = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
   const bulan = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Ags', 'Sep', 'Okt', 'Nov', 'Des'];
   const d = new Date();
-  $('dateText').textContent = `${hari[d.getDay()]}, ${d.getDate()} ${bulan[d.getMonth()]} ${d.getFullYear()}`;
+  $('dateText').textContent = `${hari[d.getDay()]}, ${String(d.getDate()).padStart(2, '0')}-${String(d.getMonth() + 1).padStart(2, '0')}-${d.getFullYear()}`;
 })();
 
 renderAll();

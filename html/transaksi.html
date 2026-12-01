@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="../css/transaksi.css">
   <style>
     body { overflow: hidden; }
-    .main-content { margin-left: 260px; margin-right: 380px; height: 100vh; overflow: hidden; padding: 24px 28px; }
+    .main-content { margin-left: 260px; height: 100vh; overflow: hidden; padding: 24px 28px; }
     .pos-layout { display: block; height: calc(100vh - 115px); overflow-y: auto; padding-right: 4px; }
     .cart-card { position: fixed; z-index: 110; right: 0; top: 0; width: 380px; height: 100vh; border: 0; border-left: 1px solid var(--stroke); border-radius: 0; padding: 24px; display: flex; flex-direction: column; box-shadow: -4px 0 18px rgba(0,0,0,.06); }
     .cart-items { flex: 1; min-height: 100px; max-height: none; overflow-y: auto; }
@@ -20,11 +20,6 @@
     .cash-form.visible { display: block; }
     .cash-warning { color: #c0392b; font-size: 12px; min-height: 18px; }
     @media (max-width: 900px) { body { overflow: auto; } .main-content { margin-right: 0; height: auto; overflow: visible; } .cart-card { position: relative; width: auto; height: auto; } }
-   .pos-layout {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 360px;
-      gap: 22px
-    }
 
     .pos-toolbar {
       display: flex;
@@ -215,7 +210,7 @@
   </style>
 </head>
 
-<body>
+<body data-role="kasir">
   <div class="page">
     <div id="sidebar-container"></div>
     <main class="main-content">
@@ -232,7 +227,10 @@
           <div id="categories" class="categories"></div>
           <div id="productGrid" class="product-grid"></div>
         </section>
-        <aside class="cart-card">
+      </div>
+      
+    </main>
+    <aside class="cart-card">
           <h2><i class="fa-solid fa-cart-shopping"></i> Keranjang Belanja</h2>
           <div id="cartItems" class="cart-items">
             <p>Keranjang masih kosong.</p>
@@ -251,8 +249,6 @@
           <div id="cashForm" class="cash-form"><label for="cashReceived">Uang Tunai Pelanggan</label><input id="cashReceived" type="number" min="0" step="1000" placeholder="Masukkan nominal uang"><div id="changeAmount">Kembalian: Rp 0</div><div id="cashWarning" class="cash-warning" role="alert"></div></div>
           <button id="payButton">Bayar</button>
         </aside>
-      </div>
-    </main>
   </div>
   <script src="../js/sidebar.js"></script>
   <script src="../js/transaksi.js"></script>

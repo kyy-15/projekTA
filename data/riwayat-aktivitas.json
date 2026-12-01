@@ -351,5 +351,85 @@
     "pengguna": "oma",
     "jabatan": "owner",
     "aktivitas": "Login ke dalam sistem"
+  },
+  {
+    "no": 32,
+    "tanggal": "2026-11-27",
+    "waktu": "12:06",
+    "pengguna": "oma",
+    "jabatan": "owner",
+    "aktivitas": "Login ke dalam sistem"
+  },
+  {
+    "no": 33,
+    "tanggal": "2026-11-27",
+    "waktu": "13:09",
+    "pengguna": "oma",
+    "jabatan": "owner",
+    "aktivitas": "Login ke dalam sistem"
+  },
+  {
+    "no": 34,
+    "tanggal": "2026-11-27",
+    "waktu": "13:16",
+    "pengguna": "oma",
+    "jabatan": "owner",
+    "aktivitas": "Login ke dalam sistem"
+  },
+  {
+    "no": 35,
+    "tanggal": "2026-11-27",
+    "waktu": "13:39",
+    "pengguna": "oma",
+    "jabatan": "owner",
+    "aktivitas": "Login ke dalam sistem"
+  },
+  {
+    "no": 36,
+    "tanggal": "2026-12-01",
+    "waktu": "07:16",
+    "pengguna": "oma",
+    "jabatan": "owner",
+    "aktivitas": "Login ke dalam sistem"
+  },
+  {
+    "no": 37,
+    "tanggal": "2026-12-01",
+    "waktu": "07:17",
+    "pengguna": "kasir01",
+    "jabatan": "kasir",
+    "aktivitas": "Login ke dalam sistem"
+  },
+  {
+    "no": 38,
+    "tanggal": "2026-12-01",
+    "waktu": "07:17",
+    "pengguna": "kasir01",
+    "jabatan": "kasir",
+    "aktivitas": "Login ke dalam sistem"
+  },
+  {
+    "no": 39,
+    "tanggal": "2026-12-01",
+    "waktu": "08:02",
+    "pengguna": "kasir01",
+    "jabatan": "kasir",
+    "aktivitas": "Login ke dalam sistem"
+  },
+  {
+    "no": 40,
+    "tanggal": "2026-12-01",
+    "waktu": "08:03",
+    "pengguna": "kasir01",
+    "jabatan": "kasir",
+    "aktivitas": "Login ke dalam sistem"
+  },
+  {
+    "no": 41,
+    "tanggal": "2026-12-01",
+    "waktu": "08:03",
+    "pengguna": "kasir01",
+    "jabatan": "kasir",
+    "aktivitas": "Login ke dalam sistem"
   }
 ]
