@@ -4,9 +4,18 @@ async function loadSidebar() {
     const container = document.getElementById('sidebar-container');
     if (!container) return;
 
-    // Halaman kasir dapat menandai <body data-role="kasir"> atau memakai nama file beranda-kasir.
     const currentFile = window.location.pathname.split(/[\\/]/).pop().toLowerCase();
-    const isKasir = document.body.dataset.role === 'kasir' || currentFile.includes('kasir');
+    let session = {};
+    try {
+        session = JSON.parse(sessionStorage.getItem('currentUser') || '{}');
+    } catch {
+        session = {};
+    }
+
+    // Satu halaman dapat dipakai oleh owner maupun kasir.
+    // Role login menjadi sumber utama, sedangkan data-role/nama file hanya fallback.
+    const role = session.role || document.body.dataset.role;
+    const isKasir = role === 'kasir' || (!role && currentFile.includes('kasir'));
     const sidebarFile = isKasir ? 'sidebar-kasir.html' : 'sidebar.html';
 
     try {
