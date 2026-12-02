@@ -1,0 +1,83 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <link rel="stylesheet" href="../css/app-theme.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manajemen Barang - Pisang Ijo Omah</title>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline';">
+    <link rel="stylesheet" href="../css/barang.css">
+    <link rel="stylesheet" href="../css/sidebar.css">
+    <link rel="stylesheet" href="../fonts/all.min.css">
+</head>
+
+<body>
+    <div class="dashboard-wrapper">
+        <div id="sidebar-container"></div>
+
+        <main class="main-content">
+            <header class="content-header">
+                <div class="header-left">
+                    <span class="sub-brand">Es Pisang Ijo Oma</span>
+                </div>
+                <div class="header-right">
+                    <div class="user-profile">
+                        <div class="user-info">
+                            <span class="user-name">Heri Sugeng</span>
+                            <span class="user-role">owner</span>
+                        </div>
+                        <div class="user-avatar">
+                            <i class="fa-solid fa-user-tie"></i>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            <div class="container">
+
+
+                <h1 class="page-title">Stok barang</h1>
+
+                <div class="toolbar">
+                    <div class="search-box">
+                        <span class="search-icon"><i class="fa-solid fa-magnifying-glass"></i></span>
+                        <input type="text" id="searchInput" placeholder="Cari...">
+                    </div>
+                    <div class="actions-right">
+                        <select id="filterStatus" class="select-filter">
+                            <option value="Semua">Semua</option>
+                            <option value="Sesuai">Sesuai</option>
+                            <option value="Tidak Sesuai">Tidak Sesuai</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Tabel Data Barang -->
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Nama</th>
+                                <th>Kategori</th>
+                                <th>Stok Fisik</th>
+                                <th>Stok Sistem</th>
+                                <th>Selisih</th>
+                                <th>Status Stok</th>
+                                <th>Status Opname</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody">
+                        </tbody>
+                    </table>
+                </div>
+        </main>
+    </div>
+
+    <script src="../js/stokbarang.js"></script>
+    <script src="../js/header.js"></script>
+    <script src="../js/sidebar.js"></script>
+
+</body>
+
+</html>
