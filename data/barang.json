@@ -26,5 +26,19 @@
     "keterangan": "",
     "kategori": "Bahan Baku",
     "kode": "SKU-009"
+  },
+  {
+    "id": "3",
+    "nama": "Es Batu",
+    "satuan": "Kg",
+    "stok": 12,
+    "stok_fisik": 12,
+    "stok_sistem": 12,
+    "harga_satuan": 123234,
+    "harga_beli": "123234",
+    "minimal_stok": 3,
+    "keterangan": "",
+    "kategori": "Toping",
+    "kode": "SKU-80"
   }
 ]

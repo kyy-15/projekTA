@@ -184,5 +184,28 @@
     "pajak": 20344,
     "biayaAdmin": 1000,
     "total": 224787
+  },
+  {
+    "id": "TRX-002",
+    "tanggal": "2026-12-02",
+    "waktu": "16:03",
+    "kasir": "kasir01",
+    "pelanggan": "sugeng",
+    "tambahan": "",
+    "metode": "QRIS",
+    "status": "Selesai",
+    "items": [
+      {
+        "nama": "es pisang ijo",
+        "harga": 10000,
+        "jumlah": 10
+      }
+    ],
+    "subtotal": 100000,
+    "pajak": 10000,
+    "biayaAdmin": 1000,
+    "total": 111000,
+    "uang_tunai_pelanggan": null,
+    "uang_kembalian": null
   }
 ]

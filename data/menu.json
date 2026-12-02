@@ -23,21 +23,21 @@
             "modal": 1400
           },
           {
-            "id": "5",
-            "nama": "Es Batu",
-            "jumlah": 1,
-            "satuan": "Kg",
-            "modal": 3000
-          },
-          {
             "id": "1",
             "nama": "Es Pisang Ijo",
             "jumlah": 1,
             "satuan": "Kg",
             "modal": 10000
+          },
+          {
+            "id": "2",
+            "nama": "Es Batu",
+            "jumlah": 1000,
+            "satuan": "gram",
+            "modal": 10000
           }
         ],
-        "hpp_total": 14600
+        "hpp_total": 21600
       },
       "takeaway": {
         "resep": [

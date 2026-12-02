@@ -535,5 +535,109 @@
     "pengguna": "kasir01",
     "jabatan": "kasir",
     "aktivitas": "Login ke dalam sistem"
+  },
+  {
+    "no": 55,
+    "tanggal": "2026-12-02",
+    "waktu": "15:31",
+    "pengguna": "oma",
+    "jabatan": "owner",
+    "aktivitas": "Login ke dalam sistem"
+  },
+  {
+    "no": 56,
+    "tanggal": "2026-12-02",
+    "waktu": "15:31",
+    "pengguna": "kasir01",
+    "jabatan": "kasir",
+    "aktivitas": "Login ke dalam sistem"
+  },
+  {
+    "no": 57,
+    "tanggal": "2026-12-02",
+    "waktu": "15:38",
+    "pengguna": "oma",
+    "jabatan": "owner",
+    "aktivitas": "Login ke dalam sistem"
+  },
+  {
+    "no": 58,
+    "tanggal": "2026-12-02",
+    "waktu": "15:54",
+    "pengguna": "oma",
+    "jabatan": "owner",
+    "aktivitas": "Menambah barang Es Batu"
+  },
+  {
+    "no": 59,
+    "tanggal": "2026-12-02",
+    "waktu": "15:54",
+    "pengguna": "oma",
+    "jabatan": "owner",
+    "aktivitas": "Mengubah data barang"
+  },
+  {
+    "no": 60,
+    "tanggal": "2026-12-02",
+    "waktu": "15:54",
+    "pengguna": "oma",
+    "jabatan": "owner",
+    "aktivitas": "Mengubah data barang"
+  },
+  {
+    "no": 61,
+    "tanggal": "2026-12-02",
+    "waktu": "16:02",
+    "pengguna": "kasir01",
+    "jabatan": "kasir",
+    "aktivitas": "Login ke dalam sistem"
+  },
+  {
+    "no": 62,
+    "tanggal": "2026-12-02",
+    "waktu": "16:03",
+    "pengguna": "oma",
+    "jabatan": "owner",
+    "aktivitas": "Login ke dalam sistem"
+  },
+  {
+    "no": 63,
+    "tanggal": "2026-12-02",
+    "waktu": "16:17",
+    "pengguna": "kasir01",
+    "jabatan": "kasir",
+    "aktivitas": "Login ke dalam sistem"
+  },
+  {
+    "no": 64,
+    "tanggal": "2026-12-02",
+    "waktu": "16:17",
+    "pengguna": "oma",
+    "jabatan": "owner",
+    "aktivitas": "Login ke dalam sistem"
+  },
+  {
+    "no": 65,
+    "tanggal": "2026-12-02",
+    "waktu": "16:19",
+    "pengguna": "oma",
+    "jabatan": "owner",
+    "aktivitas": "Mengubah menu es pisang ijo"
+  },
+  {
+    "no": 66,
+    "tanggal": "2026-12-02",
+    "waktu": "16:19",
+    "pengguna": "kasir01",
+    "jabatan": "kasir",
+    "aktivitas": "Login ke dalam sistem"
+  },
+  {
+    "no": 67,
+    "tanggal": "2026-12-02",
+    "waktu": "16:23",
+    "pengguna": "kasir01",
+    "jabatan": "kasir",
+    "aktivitas": "Login ke dalam sistem"
   }
 ]

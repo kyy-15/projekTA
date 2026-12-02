@@ -198,8 +198,20 @@
       cursor: pointer
     }
 
+    .modal-backdrop { position: fixed; inset: 0; z-index: 300; display: grid; place-items: center; padding: 20px; background: rgba(15, 23, 42, .45); }
+    .modal-backdrop[hidden] { display: none; }
+    .topping-modal { width: min(520px, 100%); max-height: 85vh; overflow: auto; padding: 20px; background: #fff; border-radius: 14px; box-shadow: 0 12px 40px rgba(0,0,0,.2); }
+    .modal-header, .modal-actions, .topping-option { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .modal-header { border-bottom: 1px solid var(--stroke); padding-bottom: 12px; }
+    .modal-header h2 { margin: 0; }
+    .modal-close { border: 0; background: none; font-size: 26px; cursor: pointer; }
+    .topping-list { display: grid; gap: 10px; padding: 16px 0; }
+    .topping-option { padding: 12px; border: 1px solid var(--stroke); border-radius: 9px; }
+    .topping-option small { display: block; color: #718096; }
+    .topping-option input { width: 80px; padding: 8px; border: 1px solid var(--stroke); border-radius: 7px; }
+    .modal-primary { border: 0; border-radius: 8px; padding: 10px 14px; background: var(--primary); color: #fff; cursor: pointer; }
     @media(max-width:900px) {
-      .pos-layout {
+      .pos-layout { 
         grid-template-columns: 1fr
       }
 
@@ -249,6 +261,13 @@
           <div id="cashForm" class="cash-form"><label for="cashReceived">Uang Tunai Pelanggan</label><input id="cashReceived" type="number" min="0" step="1000" placeholder="Masukkan nominal uang"><div id="changeAmount">Kembalian: Rp 0</div><div id="cashWarning" class="cash-warning" role="alert"></div></div>
           <button id="payButton">Bayar</button>
         </aside>
+  </div>
+  <div id="toppingModal" class="modal-backdrop" hidden>
+    <div class="topping-modal" role="dialog" aria-modal="true" aria-labelledby="toppingModalTitle">
+      <div class="modal-header"><h2 id="toppingModalTitle">Tambah Topping</h2><button type="button" class="modal-close" data-close-topping>&times;</button></div>
+      <div id="toppingList" class="topping-list"></div>
+      <div class="modal-actions"><button type="button" class="category-btn" data-close-topping>Batal</button><button type="button" id="saveTopping" class="modal-primary">Simpan Topping</button></div>
+    </div>
   </div>
   <script src="../js/sidebar.js"></script>
   <script src="../js/transaksi.js"></script>
