@@ -663,5 +663,133 @@
     "pengguna": "oma",
     "jabatan": "owner",
     "aktivitas": "Login ke dalam sistem"
+  },
+  {
+    "no": 71,
+    "tanggal": "2026-12-04",
+    "waktu": "08:17",
+    "pengguna": "oma",
+    "jabatan": "owner",
+    "aktivitas": "Mengubah data barang"
+  },
+  {
+    "no": 72,
+    "tanggal": "2026-12-04",
+    "waktu": "08:18",
+    "pengguna": "kasir01",
+    "jabatan": "kasir",
+    "aktivitas": "Login ke dalam sistem"
+  },
+  {
+    "no": 73,
+    "tanggal": "2026-12-04",
+    "waktu": "08:26",
+    "pengguna": "oma",
+    "jabatan": "owner",
+    "aktivitas": "Login ke dalam sistem"
+  },
+  {
+    "no": 74,
+    "tanggal": "2026-12-04",
+    "waktu": "09:44",
+    "pengguna": "oma",
+    "jabatan": "owner",
+    "aktivitas": "Login ke dalam sistem"
+  },
+  {
+    "no": 75,
+    "tanggal": "2026-12-04",
+    "waktu": "09:52",
+    "pengguna": "oma",
+    "jabatan": "owner",
+    "aktivitas": "Login ke dalam sistem"
+  },
+  {
+    "no": 76,
+    "tanggal": "2026-12-04",
+    "waktu": "09:53",
+    "pengguna": "Dewi",
+    "jabatan": "kasir",
+    "aktivitas": "Login ke dalam sistem"
+  },
+  {
+    "no": 77,
+    "tanggal": "2026-12-04",
+    "waktu": "09:59",
+    "pengguna": "oma",
+    "jabatan": "owner",
+    "aktivitas": "Login ke dalam sistem"
+  },
+  {
+    "no": 78,
+    "tanggal": "2026-12-04",
+    "waktu": "10:13",
+    "pengguna": "Maya",
+    "jabatan": "kasir",
+    "aktivitas": "Login ke dalam sistem"
+  },
+  {
+    "no": 79,
+    "tanggal": "2026-12-04",
+    "waktu": "10:23",
+    "pengguna": "oma",
+    "jabatan": "owner",
+    "aktivitas": "Login ke dalam sistem"
+  },
+  {
+    "no": 80,
+    "tanggal": "2026-12-04",
+    "waktu": "10:37",
+    "pengguna": "Maya",
+    "jabatan": "kasir",
+    "aktivitas": "Login ke dalam sistem"
+  },
+  {
+    "no": 81,
+    "tanggal": "2026-12-04",
+    "waktu": "10:51",
+    "pengguna": "oma",
+    "jabatan": "owner",
+    "aktivitas": "Login ke dalam sistem"
+  },
+  {
+    "no": 82,
+    "tanggal": "2026-12-04",
+    "waktu": "10:52",
+    "pengguna": "Maya",
+    "jabatan": "kasir",
+    "aktivitas": "Login ke dalam sistem"
+  },
+  {
+    "no": 83,
+    "tanggal": "2026-12-04",
+    "waktu": "10:58",
+    "pengguna": "oma",
+    "jabatan": "owner",
+    "aktivitas": "Login ke dalam sistem"
+  },
+  {
+    "no": 84,
+    "tanggal": "2026-12-04",
+    "waktu": "11:15",
+    "pengguna": "Maya",
+    "jabatan": "kasir",
+    "aktivitas": "Login ke dalam sistem"
+  },
+  {
+    "no": 85,
+    "tanggal": "2026-12-04",
+    "waktu": "13:01",
+    "pengguna": "oma",
+    "jabatan": "owner",
+    "aktivitas": "Login ke dalam sistem"
+  },
+  {
+    "no": 86,
+    "tanggal": "2026-12-04",
+    "waktu": "14:23",
+    "pengguna": "Dewi",
+    "jabatan": "kasir",
+    "aktivitas": "Login ke dalam sistem"
   }
 ]

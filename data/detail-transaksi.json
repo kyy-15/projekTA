@@ -207,5 +207,51 @@
     "total": 111000,
     "uang_tunai_pelanggan": null,
     "uang_kembalian": null
+  },
+  {
+    "id": "TRX-003",
+    "tanggal": "2026-12-04",
+    "waktu": "14:37",
+    "kasir": "Dewi",
+    "pelanggan": "hasbi",
+    "tambahan": "",
+    "metode": "Transfer",
+    "status": "Selesai",
+    "items": [
+      {
+        "nama": "Es Pisang Ijo Original Oma",
+        "harga": 12000,
+        "jumlah": 1
+      }
+    ],
+    "subtotal": 12000,
+    "pajak": 1200,
+    "biayaAdmin": 1000,
+    "total": 14200,
+    "uang_tunai_pelanggan": null,
+    "uang_kembalian": null
+  },
+  {
+    "id": "TRX-004",
+    "tanggal": "2026-12-04",
+    "waktu": "14:37",
+    "kasir": "Dewi",
+    "pelanggan": "hasbi",
+    "tambahan": "",
+    "metode": "Tunai",
+    "status": "Selesai",
+    "items": [
+      {
+        "nama": "Es Pisang Ijo Topping Keju",
+        "harga": 15000,
+        "jumlah": 1
+      }
+    ],
+    "subtotal": 15000,
+    "pajak": 1500,
+    "biayaAdmin": 1000,
+    "total": 17500,
+    "uang_tunai_pelanggan": 20000,
+    "uang_kembalian": 2500
   }
 ]

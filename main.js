@@ -3,6 +3,10 @@ const path = require('node:path')
 const fs = require('fs')
 const fsPromises = require('node:fs/promises')
 
+// Menyimpan akun yang sedang masuk selama aplikasi berjalan.
+let akunAktif = null
+const akunOwner = { username: 'oma', role: 'owner', password: 'admin123' }
+
 function createWindow() {
   // Buat jendela browser utama.
   const mainWindow = new BrowserWindow({
@@ -99,7 +103,22 @@ ipcMain.handle('get-activity-history', async () => {
   }
 });
 
-// IPC untuk mengambil data transaksi dari proses utama.
+// IPC untuk mengambil data transaksi secara asinkronus untuk laporan dan analitik.
+ipcMain.handle('ambil-data-transaksi', async () => {
+  try {
+    const filePath = path.join(__dirname, 'data', 'detail-transaksi.json');
+    const content = await fsPromises.readFile(filePath, 'utf8');
+    if (!content.trim()) return { success: true, data: [] };
+    const data = JSON.parse(content);
+    if (!Array.isArray(data)) return { success: false, message: 'Format data transaksi tidak valid.' };
+    return { success: true, data };
+  } catch (error) {
+    console.error('Gagal membaca data analitik transaksi:', error);
+    return { success: false, message: error.code === 'ENOENT' ? 'File data transaksi tidak ditemukan.' : 'Data transaksi rusak atau gagal dibaca.' };
+  }
+});
+
+// IPC lama tetap dipertahankan untuk halaman yang sudah menggunakannya.
 ipcMain.handle('get-detail-transactions', async () => {
   try {
     const filePath = path.join(__dirname, 'data', 'detail-transaksi.json');
@@ -152,13 +171,17 @@ ipcMain.handle('export-transactions', async (event, payload) => {
   } catch (error) { console.error('Gagal mengekspor laporan:', error); return { success: false, message: 'Gagal membuat file laporan.' }; }
 });
 
-// IPC login: Owner divalidasi di kode, akun kasir dibaca dari users.json.
+// Mengembalikan identitas akun yang sedang aktif kepada renderer.
+ipcMain.handle('ambil-akun-aktif', () => akunAktif)
+
+// IPC login: Owner diperiksa lebih dahulu, lalu akun karyawan dicari di users.json.
 ipcMain.handle('login', async (event, credentials) => {
   const username = typeof credentials?.username === 'string' ? credentials.username.trim() : '';
   const password = typeof credentials?.password === 'string' ? credentials.password : '';
 
-  if (username === 'oma' && password === 'admin123') {
-    return { success: true, username, role: 'owner', redirect: 'html/beranda.html' };
+  if (username === akunOwner.username && password === akunOwner.password) {
+    akunAktif = { username: akunOwner.username, role: akunOwner.role };
+    return { success: true, ...akunAktif, redirect: 'html/beranda.html' };
   }
 
   try {
@@ -174,8 +197,10 @@ ipcMain.handle('login', async (event, credentials) => {
     }
 
     const user = users.find((item) => item && item.username === username && item.password === password);
-    if (user?.role === 'kasir') {
-      return { success: true, username, role: 'kasir', redirect: 'html/beranda-kasir.html' };
+    if (user && user.role) {
+      akunAktif = { username: user.username, role: user.role };
+      const redirect = user.role === 'kasir' ? 'html/beranda-kasir.html' : 'html/beranda.html';
+      return { success: true, ...akunAktif, redirect };
     }
     return { success: false, message: 'Username atau kata sandi salah.' };
   } catch (error) {
@@ -331,6 +356,70 @@ ipcMain.handle('save-transaksi', async (event, transaksiBaru) => {
   }
 });
 
+
+const usersFilePath = path.join(__dirname, 'data', 'users.json');
+const peranPengguna = new Set(['kasir', 'pembuat pesanan', 'bersih', 'pengelola stok']);
+
+async function bacaPengguna() {
+  try {
+    const isi = await fsPromises.readFile(usersFilePath, 'utf8');
+    const pengguna = isi.trim() ? JSON.parse(isi) : [];
+    if (!Array.isArray(pengguna)) throw new Error('Format data pengguna tidak valid.');
+    return pengguna;
+  } catch (error) {
+    if (error.code === 'ENOENT') return [];
+    throw error;
+  }
+}
+
+async function simpanPengguna(pengguna) {
+  await fsPromises.mkdir(path.dirname(usersFilePath), { recursive: true });
+  await fsPromises.writeFile(usersFilePath, JSON.stringify(pengguna, null, 2), 'utf8');
+}
+
+function validasiPengguna(input) {
+  const username = typeof input?.username === 'string' ? input.username.trim() : '';
+  const role = typeof input?.role === 'string' ? input.role.trim().toLowerCase() : '';
+  const password = typeof input?.password === 'string' ? input.password : '';
+  if (!username || !peranPengguna.has(role)) return { error: 'Nama dan peran karyawan wajib diisi.' };
+  if (role === 'kasir' && password.length < 1) return { error: 'Kata sandi kasir wajib diisi.' };
+  return { username, role, password };
+}
+
+ipcMain.handle('baca-pengguna', async () => {
+  try { return { success: true, data: await bacaPengguna() }; }
+  catch (error) { console.error('Gagal membaca pengguna:', error); return { success: false, message: 'Data pengguna gagal dibaca.' }; }
+});
+
+ipcMain.handle('tambah-pengguna', async (event, input) => {
+  try {
+    const data = validasiPengguna(input);
+    if (data.error) return { success: false, message: data.error };
+    const pengguna = await bacaPengguna();
+    if (pengguna.some(item => item.username.toLowerCase() === data.username.toLowerCase())) return { success: false, message: 'Nama pengguna sudah digunakan.' };
+    const baru = { username: data.username, role: data.role };
+    if (data.role === 'kasir') baru.password = data.password;
+    pengguna.push(baru);
+    await simpanPengguna(pengguna);
+    return { success: true, data: baru };
+  } catch (error) { console.error('Gagal menambah pengguna:', error); return { success: false, message: 'Pengguna gagal ditambahkan.' }; }
+});
+
+ipcMain.handle('ubah-pengguna', async (event, input) => {
+  try {
+    const data = validasiPengguna(input);
+    if (data.error) return { success: false, message: data.error };
+    const pengguna = await bacaPengguna();
+    const indeks = pengguna.findIndex(item => item.username === input.lamaUsername);
+    if (indeks < 0) return { success: false, message: 'Pengguna tidak ditemukan.' };
+    if (pengguna.some((item, i) => i !== indeks && item.username.toLowerCase() === data.username.toLowerCase())) return { success: false, message: 'Nama pengguna sudah digunakan.' };
+    const diubah = { username: data.username, role: data.role };
+    if (data.role === 'kasir') diubah.password = data.password || pengguna[indeks].password || 'kasir123';
+    pengguna[indeks] = diubah;
+    await simpanPengguna(pengguna);
+    return { success: true, data: diubah };
+  } catch (error) { console.error('Gagal mengubah pengguna:', error); return { success: false, message: 'Pengguna gagal diubah.' }; }
+});
 
 app.whenReady().then(() => {
   createWindow()

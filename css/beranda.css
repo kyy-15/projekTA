@@ -10,12 +10,9 @@ h3{
     margin: 0;
 }
 
-.dashboard-wrapper {
-    min-height: 100vh;
-}
-
 .main-content {
-    flex-grow: 1;
+    flex: 1;
+    min-width: 0;
     display: flex;
     flex-direction: column;
     gap: 12px;
@@ -148,8 +145,13 @@ h3{
 /* --- LAYOUT GRID UTAMA --- */
 .data-row {
     display: grid;
-    grid-template-columns: 2fr 1fr;
+    grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
     gap: 24px;
+    align-items: stretch;
+}
+
+.data-row > * {
+    min-width: 0;
 }
 
 .chart-container,
@@ -188,13 +190,117 @@ h3{
     color: #2d3748;
 }
 
-.custom-select select {
+.custom-select select,
+.period-select {
     padding: 6px 12px;
     border: 1px solid #e2e8f0;
     border-radius: 6px;
     background-color: #fff;
     color: #4a5568;
     font-family: 'Poppins', sans-serif;
+}
+
+.finance-summary {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 18px;
+}
+
+.finance-summary div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.finance-summary span,
+.finance-bar-item span,
+.finance-bar-item small {
+    color: #718096;
+    font-size: 12px;
+}
+
+.owner-finance-chart {
+    display: flex;
+    gap: 10px;
+    height: 220px;
+}
+
+.owner-y-axis {
+    width: 68px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding: 4px 0 28px;
+    color: #718096;
+    font-size: 10px;
+}
+
+.owner-plot {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
+    padding: 4px 0 0;
+    background: repeating-linear-gradient(to bottom, #e2e8f0 0, #e2e8f0 1px, transparent 1px, transparent 25%);
+    border-bottom: 1px solid #cbd5e0;
+}
+
+.owner-group {
+    flex: 1;
+    min-width: 42px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.owner-bars {
+    width: 100%;
+    height: calc(100% - 28px);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 4px;
+}
+
+.owner-bar {
+    width: min(24px, 35%);
+    min-height: 0;
+    border-radius: 5px 5px 0 0;
+    position: relative;
+    transition: height .35s ease;
+}
+
+.owner-bar.income {
+    background: linear-gradient(#26b955, #1f9d47);
+}
+
+.owner-bar.expense {
+    background: linear-gradient(#f0584a, #e03a28);
+}
+
+.owner-bar:hover::after {
+    content: attr(data-tip);
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translate(-50%, -6px);
+    background: #1c2b22;
+    color: #fff;
+    padding: 4px 7px;
+    border-radius: 5px;
+    font-size: 10px;
+    white-space: nowrap;
+    z-index: 5;
+}
+
+.owner-xlabel {
+    height: 28px;
+    padding-top: 6px;
+    color: #718096;
+    font-size: 10px;
 }
 
 /* --- GRAFIK PENJUALAN --- */
@@ -284,6 +390,52 @@ h3{
 /* --- NOTIFIKASI & TERLARIS --- */
 .text-panels {
     grid-template-columns: 1fr 1fr;
+    align-items: start;
+}
+
+.text-panels > h3 {
+    font-size: 16px;
+    color: var(--teks);
+    margin: 0 0 -12px;
+}
+
+.text-panels >,
+.text-panels > .best-seller-panel {
+    min-height: 170px;
+}
+
+@media (max-width: 900px) {
+    .main-content {
+        margin-left: 0;
+    }
+
+    .container {
+        padding: 0 16px 20px;
+    }
+
+    .data-row,
+    .text-panels,
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .finance-chart {
+        overflow-x: auto;
+    }
+}
+
+@media (max-width: 520px) {
+    .content-header {
+        padding: 10px 12px;
+    }
+
+    .sub-brand {
+        font-size: 14px;
+    }
+
+    .best-seller-panel {
+        padding: 16px;
+    }
 }
 
 .notification-panel h3 {
@@ -385,4 +537,28 @@ h3{
     display: flex;
     flex-direction: column;
     flex-grow: 1;
+}
+
+.analitik-grafik {
+    width: 100%;
+    height: 300px;
+    min-height: 300px;
+    position: relative;
+    overflow: visible;
+}
+
+.analitik-grafik canvas {
+    display: block;
+    width: 100%;
+    height: 300px;
+    min-height: 300px;
+    box-sizing: border-box;
+}
+
+@media (max-width: 700px) {
+    .analitik-grafik,
+    .analitik-grafik canvas {
+        height: 260px;
+        min-height: 260px;
+    }
 }

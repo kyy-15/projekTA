@@ -1,15 +1,18 @@
 const togglePassword = document.querySelector('#togglePassword');
 const passwordInput = document.querySelector('#password');
 
-togglePassword.addEventListener('click', function () {
-    // Tukar tipe input antara password dan text
-    const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
-    passwordInput.setAttribute('type', type);
-    
-    // Tukar class ikon Font Awesome (Mata Terbuka / Mata Dicoret)
-    this.classList.toggle('fa-eye');
-    this.classList.toggle('fa-eye-slash');
-});
+// Fitur lihat kata sandi hanya dipasang pada halaman login.
+if (togglePassword && passwordInput) {
+    togglePassword.addEventListener('click', function () {
+        // Tukar tipe input antara password dan text.
+        const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+        passwordInput.setAttribute('type', type);
+
+        // Tukar class ikon Font Awesome tanpa mengubah font ikonnya.
+        this.classList.toggle('fa-eye');
+        this.classList.toggle('fa-eye-slash');
+    });
+}
 
 // Menangani submit login melalui API aman dari preload.js.
 const loginForm = document.querySelector('#loginForm');

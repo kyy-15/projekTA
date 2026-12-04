@@ -45,7 +45,7 @@
                         <p>Pantau perkembangan bisnis anda</p>
                     </div>
                     <div class="welcome-date">
-                        <span>24-10-2026</span>
+                        <span id="dashboardDate">-</span>
                     </div>
                 </section>
 
@@ -53,15 +53,15 @@
                 <section class="stats-grid">
                     <div class="stat-card">
                         <span class="stat-label">Transaksi Minggu Ini</span>
-                        <h2 class="stat-value">30</h2>
+                        <h2 class="stat-value" id="weeklyTransactions">0</h2>
                     </div>
                     <div class="stat-card">
                         <span class="stat-label">Pendapatan Minggu Ini</span>
-                        <h2 class="stat-value">Rp 2.250.000</h2>
+                        <h2 class="stat-value" id="weeklyRevenue">Rp 0</h2>
                     </div>
                     <div class="stat-card">
                         <span class="stat-label">Stok Menipis</span>
-                        <h2 class="stat-value">1 Barang</h2>
+                        <h2 class="stat-value" id="lowStockCount">0 Barang</h2>
                     </div>
                 </section>
 
@@ -72,53 +72,27 @@
                         <div class="panel-header">
                             <h3>Grafik Penjualan</h3>
                             <div class="custom-select">
-                                <select>
-                                    <option>Bulanan</option>
+                                <label for="filterGrafikPenjualan" class="sr-only">Periode grafik penjualan</label>
+                                <select id="filterGrafikPenjualan">
+                                    <option value="bulanan" selected>Bulanan</option>
+                                    <option value="mingguan">Mingguan</option>
+                                    <option value="harian">Harian</option>
                                 </select>
                             </div>
                         </div>
-                        <!-- Placeholder Canvas Grafik minimalis (Sisi Frontend) -->
-                        <div class="mock-chart-wrapper">
-                            <div class="chart-y-axis">
-                                <span>5k</span><span>4k</span><span>3k</span><span>2k</span><span>1k</span><span>0</span>
-                            </div>
-                            <div class="chart-visual-area">
-                                <svg viewBox="0 0 600 200" preserveAspectRatio="none" class="graphic-line-svg">
-                                    <!-- Pola garis path disesuaikan meliuk presisi dari bulan Jan-Des sesuai gambar figma -->
-                                    <path
-                                        d="M 10 190 L 55 50 L 105 75 L 155 125 L 210 115 L 265 90 L 320 150 L 375 140 L 430 105 L 485 95 L 540 110 L 590 120"
-                                        fill="none" stroke="#3182ce" stroke-width="3" stroke-linecap="round"
-                                        stroke-linejoin="round"></path>
-                                </svg>
-                            </div>
-                            <div class="chart-x-axis">
-                                <span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Oct</span><span>Sept</span><span>Nov</span><span>Dec</span>
-                            </div>
+                        <div class="analitik-grafik">
+                            <canvas id="grafikPenjualan" aria-label="Grafik analitik penjualan"></canvas>
                         </div>
                     </div>
+
 
                     <!-- PANEL RIWAYAT TRANSAKSI -->
                     <div class="transaction-container">
                         <div class="panel-header">
                             <h3>Riwayat Transaksi</h3>
                         </div>
-                        <div class="transaction-list">
-                            <div class="trx-item">
-                                <div class="trx-info"><strong>#EP-0002</strong><span>Kasir A</span></div>
-                                <div class="trx-amount"><strong>Rp 50.000</strong></div>
-                            </div>
-                            <div class="trx-item">
-                                <div class="trx-info"><strong>#EP-0002</strong><span>Kasir A</span></div>
-                                <div class="trx-amount"><strong>Rp 50.000</strong></div>
-                            </div>
-                            <div class="trx-item">
-                                <div class="trx-info"><strong>#EP-0002</strong><span>Kasir B</span></div>
-                                <div class="trx-amount"><strong>Rp 50.000</strong></div>
-                            </div>
-                            <div class="trx-item">
-                                <div class="trx-info"><strong>#EP-0002</strong><span>Kasir A</span></div>
-                                <div class="trx-amount"><strong>Rp 50.000</strong></div>
-                            </div>
+                        <div class="transaction-list" id="recentTransactions">
+                            <p class="empty-dashboard-state">Memuat transaksi...</p>
                         </div>
                         <a href="#" class="view-more-link">lihat selengkapnya</a>
                     </div>
@@ -136,8 +110,8 @@
                         </div>
                         <div class="alert-box-critical">
                             <div class="alert-body">
-                                <p>Stock ice cream habis</p>
-                                <span class="stock-count">stock : 1</span>
+                                <p id="stockAlertText">Tidak ada stok kritis</p>
+                                                                <span class="stock-count" id="stockAlertCount">stock : 0</span>
                             </div>
                         </div>
                     </div>
@@ -148,10 +122,10 @@
                         <div class="column-card">
                             <div class="best-seller-card">
                                 <div class="panel-header">
-                                    <h4>Es Pisang ijo</h4>
+                                    <h4 id="bestSellerName">Belum ada menu</h4>
                                     <div class="custom-select">
-                                        <select>
-                                            <option>Bulan ini</option>
+                                        <select id="bestSellerPeriod" class="period-select" aria-label="Periode menu terlaris">
+                                                                                    <option value="harian">Harian</option><option value="mingguan">Mingguan</option><option value="bulanan" selected>Bulanan</option>
                                         </select>
                                     </div>
                                 </div>
@@ -159,7 +133,7 @@
                             <div class="bottom-detail">
                                 <div class="product-details">
                                     <span class="category-tag">ice cream</span>
-                                    <strong class="product-price">Rp 15.000</strong>
+                                    <strong class="product-price" id="bestSellerPrice">Rp 0</strong>
                                 </div>
                                 <div class="product-sales-count">
                                     <span class="sales-text">pesanan : <span class="green-highlight">256
@@ -178,6 +152,7 @@
     <script src="../js/renderer.js"></script>
     <script src="../js/header.js"></script>
     <script src="../js/sidebar.js"></script>
+    <script src="../js/beranda-owner.js"></script>
 </body>
 
 </html>

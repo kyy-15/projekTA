@@ -1,4 +1,21 @@
 ﻿@import url("../fonts/all.min.css");
+
+@font-face {
+  font-family: 'Poppins';
+  src: url('../assets/Poppins-Regular.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Poppins';
+  src: url('../assets/Poppins-SemiBold.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 600 800;
+  font-display: swap;
+}
+
 :root {
   --primary: #00c853;
   --primary-dark: #00a443;
@@ -12,8 +29,43 @@
   --shadow: 4px 4px 4px rgba(33, 150, 243, 0.1);
 }
 
-html, body { min-height: 100%; }
-body { font-family: 'Poppins', sans-serif; color: var(--teks); background: var(--bg); }
-button, input, select, textarea { font: inherit; }
+html, body {
+  min-height: 100%;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Apply Poppins to application controls without overriding icon-font elements. */
+body,
+body :not(.fa):not(.fas):not(.far):not(.fab):not(.fal):not(.fad):not(.fass):not(.fat):not(.fa-solid):not(.fa-regular):not(.fa-brands):not(.fa-light):not(.fa-thin):not(.fa-duotone):not([class*="fa-"]) {
+  font-family: 'Poppins', sans-serif;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+/* Font Awesome must keep the family declared by fonts/all.min.css. */
+.fa,
+.fas,
+.far,
+.fab,
+.fal,
+.fad,
+.fass,
+.fat,
+.fa-solid,
+.fa-regular,
+.fa-brands,
+.fa-light,
+.fa-thin,
+.fa-duotone,
+[class*="fa-"] {
+  font-family: var(--fa-family, "Font Awesome 7 Free") !important;
+}
+
+body { color: var(--teks); background: var(--bg); }
 a { color: inherit; }
 

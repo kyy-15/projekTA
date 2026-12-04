@@ -3,8 +3,18 @@ const STOCK_KEY = 'barang';
 const state = { products: [], stock: [], cart: [], category: 'Semua', method: '' };
 const toppingCategory = item => ['topping', 'toping'].includes(String(item.kategori || '').toLowerCase());
 async function loadStock() {
-  const saved = localStorage.getItem(STOCK_KEY);
-  if (saved) { try { state.stock = JSON.parse(saved); return state.stock; } catch (_) { localStorage.removeItem(STOCK_KEY); } }
+  // Gunakan data dari Main Process agar stok tidak memakai salinan lama di peramban.
+  try {
+    const hasil = await window.electronAPI?.getBarang();
+    const data = Array.isArray(hasil?.data) ? hasil.data : Array.isArray(hasil) ? hasil : [];
+    if (data.length) {
+      state.stock = data;
+      localStorage.setItem(STOCK_KEY, JSON.stringify(data));
+      return state.stock;
+    }
+  } catch (error) {
+    console.warn('Stok dari Main Process gagal dimuat:', error.message);
+  }
   const response = await fetch('../data/barang.json');
   if (!response.ok) throw new Error('Data stok gagal dimuat.');
   state.stock = await response.json();
@@ -33,7 +43,47 @@ function getTotals() { const subtotal = state.cart.reduce((sum, item) => sum + i
 function updateCashChange() { const { grandTotal } = getTotals(); const received = Number(document.getElementById('cashReceived')?.value || 0); const difference = received - grandTotal; document.getElementById('changeAmount').textContent = `Kembalian: ${rupiah(Math.max(0, difference))}`; document.getElementById('cashWarning').textContent = received > 0 && difference < 0 ? `Uang kurang ${rupiah(Math.abs(difference))}` : ''; return { received, change: difference }; }
 function renderCart() { const container = document.getElementById('cartItems'); container.innerHTML = state.cart.length ? state.cart.map(item => `<div class="cart-item"><div class="cart-line"><strong>${esc(item.name)}</strong><button class="delete-btn" data-action="delete" data-id="${esc(item.id)}" title="Hapus"><i class="fa-solid fa-trash"></i></button></div><div class="cart-line"><small>${rupiah(item.price)} × ${item.qty}</small><strong>${rupiah(item.price * item.qty)}</strong></div>${(item.toppings || []).map(topping => `<div class="cart-line"><small>+ ${esc(topping.name)} × ${topping.qty}</small><small>${rupiah(topping.price * topping.qty * item.qty)}</small></div>`).join('')}<button class="category-btn" data-action="topping" data-id="${esc(item.id)}">+ Tambah Topping</button><div class="qty"><button data-action="decrease" data-id="${esc(item.id)}">−</button><span>${item.qty}</span><button data-action="increase" data-id="${esc(item.id)}">+</button></div></div>`).join('') : '<p>Keranjang masih kosong.</p>'; const totals = getTotals(); document.getElementById('subtotal').textContent = rupiah(totals.subtotal); document.getElementById('tax').textContent = rupiah(totals.tax); document.getElementById('adminFee').textContent = rupiah(totals.adminFee); document.getElementById('grandTotal').textContent = rupiah(totals.grandTotal); updateCashChange(); }
 function transactionId(records) { const max = records.reduce((highest, item) => Math.max(highest, Number(String(item.id || '').match(/TRX-(\d+)$/)?.[1] || 0)), 0); return `TRX-${String(max + 1).padStart(3, '0')}`; }
-async function selesaiTransaksi() { const requirements = []; state.cart.forEach(item => { requirements.push({ id: item.id, qty: item.qty }); (item.toppings || []).forEach(topping => requirements.push({ id: topping.id, qty: topping.qty * item.qty })); }); const totals = requirements.reduce((map, requirement) => { map[requirement.id] = (map[requirement.id] || 0) + requirement.qty; return map; }, {}); if (Object.entries(totals).some(([id, qty]) => Number(state.stock.find(item => String(item.id) === String(id))?.stok || 0) < qty)) { alert('Stok tidak mencukupi. Transaksi dibatalkan.'); return false; } Object.entries(totals).forEach(([id, qty]) => { const stock = state.stock.find(item => String(item.id) === String(id)); stock.stok = Number(stock.stok) - qty; }); saveStock(); return true; }
+function resepMenu(product) {
+  const varian = product?.varian_data || {};
+  return varian.dine_in?.resep || varian.takeaway?.resep || varian.resep || [];
+}
+
+async function selesaiTransaksi() {
+  // Muat ulang stok terbaru sebelum pembayaran agar salinan lama tidak memblokir transaksi.
+  await loadStock();
+  const requirements = [];
+  state.cart.forEach(item => {
+    const product = state.products.find(entry => String(entry.id) === String(item.id));
+    resepMenu(product).forEach(bahan => requirements.push({ id: bahan.id, qty: Number(bahan.jumlah || 0) * item.qty }));
+    (item.toppings || []).forEach(topping => requirements.push({ id: topping.id, qty: topping.qty * item.qty }));
+  });
+  const totals = requirements.reduce((map, requirement) => {
+    map[requirement.id] = (map[requirement.id] || 0) + requirement.qty;
+    return map;
+  }, {});
+  const kekurangan = Object.entries(totals).find(([id, qty]) => {
+    const stock = state.stock.find(item => String(item.id) === String(id));
+    if (!stock) return true;
+    // Gunakan jumlah terbesar ketika stok fisik dan stok sistem tidak sinkron.
+    const stokTersedia = Math.max(Number(stock.stok_fisik || 0), Number(stock.stok || 0));
+    return stokTersedia < qty;
+  });
+  if (kekurangan) {
+    const stock = state.stock.find(item => String(item.id) === String(kekurangan[0]));
+    alert(`Stok ${stock?.nama || 'bahan'} tidak mencukupi. Transaksi dibatalkan.`);
+    return false;
+  }
+  Object.entries(totals).forEach(([id, qty]) => {
+    const stock = state.stock.find(item => String(item.id) === String(id));
+    const stokAwal = Math.max(Number(stock.stok_fisik || 0), Number(stock.stok || 0));
+    const sisa = stokAwal - qty;
+    stock.stok = sisa;
+    stock.stok_fisik = sisa;
+    stock.stok_sistem = sisa;
+  });
+  saveStock();
+  return true;
+}
 async function saveTransaction() { const customer = document.getElementById('customerName').value.trim(); if (!state.cart.length || !customer || !state.method) return alert('Keranjang, nama pelanggan, dan metode pembayaran wajib diisi.'); const totals = getTotals(); const cash = updateCashChange(); if (state.method === 'Tunai' && cash.received < totals.grandTotal) return alert('Uang tunai pelanggan belum mencukupi.'); const existing = await window.electronAPI.getDetailTransactions(); if (!existing?.success) return alert(existing?.message || 'Data transaksi gagal dibaca.'); const now = new Date(); const session = JSON.parse(sessionStorage.getItem('currentUser') || '{}'); const transaction = { id: transactionId(existing.data), tanggal: now.toISOString().slice(0, 10), waktu: now.toTimeString().slice(0, 5), kasir: session.username || session.user || 'Kasir', pelanggan: customer, tambahan: document.getElementById('orderNote').value.trim(), metode: state.method, status: 'Selesai', items: state.cart.map(item => ({ nama: item.name, harga: item.price, jumlah: item.qty })), subtotal: totals.subtotal, pajak: totals.tax, biayaAdmin: totals.adminFee, total: totals.grandTotal, uang_tunai_pelanggan: state.method === 'Tunai' ? cash.received : null, uang_kembalian: state.method === 'Tunai' ? cash.change : null }; if (!await selesaiTransaksi()) return; const result = await window.electronAPI.saveTransaksi(transaction); if (!result?.success) return alert(result?.message || 'Transaksi gagal disimpan.'); alert('Transaksi berhasil disimpan.'); state.cart = []; state.method = ''; document.getElementById('customerName').value = ''; document.getElementById('orderNote').value = ''; document.getElementById('cashReceived').value = ''; document.getElementById('cashForm').classList.remove('visible'); document.querySelectorAll('.pay-btn').forEach(button => button.classList.remove('active')); renderCart(); }
 
 document.addEventListener('click', event => {

@@ -104,6 +104,8 @@ body {
 .main {
     flex: 1;
     min-width: 0;
+    margin-left: 260px;
+
 }
 
 /* HEADER (sama dengan Laporan Keuangan) */
@@ -174,7 +176,7 @@ h1 {
     color: #777;
     font-size: 15px;
     cursor: pointer;
-    box-shadow: 0 3px 7px rgba(0,0,0,0.08);
+    box-shadow: 0 3px 7px rgba(0, 0, 0, 0.08);
     transition: 0.2s;
 }
 
@@ -197,7 +199,7 @@ h1 {
     border: 2px solid #dedede;
     border-radius: 21px;
     padding: 25px 29px;
-    box-shadow: 0 3px 4px rgba(0,0,0,0.16);
+    box-shadow: 0 3px 4px rgba(0, 0, 0, 0.16);
     background: white;
 }
 
@@ -286,7 +288,7 @@ h1 {
     font-size: 21px;
     font-weight: 600;
     cursor: pointer;
-    box-shadow: 0 3px 4px rgba(0,0,0,0.10);
+    box-shadow: 0 3px 4px rgba(0, 0, 0, 0.10);
 }
 
 .outline-button:hover {
@@ -326,7 +328,7 @@ h1 {
     padding: 20px 17px 30px;
 }
 
-.printer-box > p {
+.printer-box>p {
     font-size: 18px;
     margin-bottom: 17px;
 }
@@ -379,7 +381,7 @@ h1 {
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(0,0,0,0.4);
+    background: rgba(0, 0, 0, 0.4);
     justify-content: center;
     align-items: center;
     padding: 20px;

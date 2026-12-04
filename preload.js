@@ -8,6 +8,15 @@
  */
 const { contextBridge, ipcRenderer } = require('electron')
 
+contextBridge.exposeInMainWorld('apiAuth', {
+  // Mengambil identitas akun yang sedang aktif.
+  ambilAkunAktif: () => ipcRenderer.invoke('ambil-akun-aktif')
+})
+
+contextBridge.exposeInMainWorld('apiLaporan', {
+  ambilDataTransaksi: () => ipcRenderer.invoke('ambil-data-transaksi')
+})
+
 contextBridge.exposeInMainWorld('electronAPI', {
   login: (credentials) => ipcRenderer.invoke('login', credentials),
   getDetailTransactions: () => ipcRenderer.invoke('get-detail-transactions'),
@@ -22,7 +31,10 @@ contextBridge.exposeInMainWorld('electronAPI', {
   saveMenu: (payload) => ipcRenderer.invoke('save-menu', payload),
   updateMenu: (payload) => ipcRenderer.invoke('update-menu', payload),
   deleteMenu: (menuId) => ipcRenderer.invoke('delete-menu', menuId),
-  saveTransaksi: (payload) => ipcRenderer.invoke('save-transaksi', payload)
+  saveTransaksi: (payload) => ipcRenderer.invoke('save-transaksi', payload),
+  bacaPengguna: () => ipcRenderer.invoke('baca-pengguna'),
+  tambahPengguna: (data) => ipcRenderer.invoke('tambah-pengguna', data),
+  ubahPengguna: (data) => ipcRenderer.invoke('ubah-pengguna', data)
 })
 
 window.addEventListener('DOMContentLoaded', () => {

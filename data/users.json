@@ -1,7 +1,32 @@
 [
   {
-    "username": "kasir01",
+    "username": "Dewi",
     "password": "kasir123",
     "role": "kasir"
+  },
+  {
+    "username": "Maya",
+    "password": "kasir123",
+    "role": "kasir"
+  },
+  {
+    "username": "Riski",
+    "role": "pembuat pesanan"
+  },
+  {
+    "username": "Rina",
+    "role": "pembuat pesanan"
+  },
+  {
+    "username": "Feri",
+    "role": "bersih"
+  },
+  {
+    "username": "Dani",
+    "role": "pengelola stok"
+  },
+  {
+    "username": "Ali",
+    "role": "pengelola stok"
   }
 ]

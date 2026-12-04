@@ -1,69 +1,52 @@
-// Filter Pencarian Tabel Live
-    function filterTable() {
-      const input = document.getElementById("searchInput");
-      const filter = input.value.toLowerCase();
-      const tbody = document.querySelector("#employeeTable tbody");
-      const rows = tbody.getElementsByTagName("tr");
+﻿let daftarPengguna = [];
+let penggunaDiedit = null;
 
-      for (let i = 0; i < rows.length; i++) {
-        const nameCell = rows[i].getElementsByTagName("td")[0];
-        const roleCell = rows[i].getElementsByTagName("td")[1];
-        if (nameCell || roleCell) {
-          const nameText = nameCell.textContent || nameCell.innerText;
-          const roleText = roleCell.textContent || roleCell.innerText;
-          if (nameText.toLowerCase().indexOf(filter) > -1 || roleText.toLowerCase().indexOf(filter) > -1) {
-            rows[i].style.display = "";
-          } else {
-            rows[i].style.display = "none";
-          }
-        }
-      }
-    }
+const labelPeran = { kasir: 'Kasir', 'pembuat pesanan': 'Pembuat pesanan', bersih: 'Bersih', 'pengelola stok': 'Pengelola stok' };
+const escapeHtml = (teks) => String(teks).replace(/[&<>"']/g, karakter => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }[karakter]));
 
-    // Modal Permission
-    function openPermissionModal() {
-      document.getElementById("permissionModal").classList.add("active");
-    }
-
-    function closePermissionModal() {
-      document.getElementById("permissionModal").classList.remove("active");
-    }
-
-    function savePermission() {
-      alert("Permission berhasil diperbarui!");
-      closePermissionModal();
-    }
-
-    // Action Row Functions
-    let currentRow = null;
-
-function editRow(btn) {
-  currentRow = btn.closest("tr");
-  const name = currentRow.cells[0].innerText.trim();
-  const status = currentRow.querySelector(".status-container span:last-child").innerText.trim();
-
-  document.getElementById("statusEmployeeName").value = name;
-  document.getElementById("statusSelect").value = status;
-  document.getElementById("statusModal").classList.add("active");
+async function muatPengguna() {
+  const hasil = await window.electronAPI.bacaPengguna();
+  if (!hasil.success) throw new Error(hasil.message);
+  daftarPengguna = hasil.data;
+  tampilkanPengguna();
 }
 
-function closeStatusModal() {
-  document.getElementById("statusModal").classList.remove("active");
-  currentRow = null;
+function tampilkanPengguna() {
+  const tbody = document.getElementById('employeeTableBody');
+  const pencarian = (document.getElementById('searchInput').value || '').toLowerCase();
+  tbody.innerHTML = daftarPengguna.filter(p => `${p.username} ${p.role}`.toLowerCase().includes(pencarian)).map((p, indeks) => `
+    <tr><td>${escapeHtml(p.username)}</td><td><span class="role-badge">${labelPeran[p.role] || escapeHtml(p.role)}</span></td><td class="last-login-cell">-</td><td><div class="status-container"><span class="status-dot"></span><span>Aktif</span></div></td><td><div class="action-group"><button class="btn-action-icon btn-edit" title="Edit" onclick="bukaEditPengguna(${indeks})">✎</button></div></td></tr>`).join('');
 }
 
-function saveStatus() {
-  if (!currentRow) return;
-  const newStatus = document.getElementById("statusSelect").value;
+function filterTable() { tampilkanPengguna(); }
+function bukaTambahPengguna() { bukaModalPengguna(null); }
+function bukaEditPengguna(indeks) { bukaModalPengguna(daftarPengguna[indeks]); }
+function bukaModalPengguna(pengguna) {
+  penggunaDiedit = pengguna;
+  document.getElementById('userModalTitle').textContent = pengguna ? 'Edit Karyawan' : 'Tambah Karyawan';
+  document.getElementById('userName').value = pengguna ? pengguna.username : '';
+  document.getElementById('userRole').value = pengguna ? pengguna.role : 'kasir';
+  document.getElementById('userPassword').value = '';
+  document.getElementById('userMessage').textContent = '';
+  perbaruiTampilanKataSandi();
+  document.getElementById('editUserModal').classList.add('active');
+}
+function tutupModalPengguna() { document.getElementById('editUserModal').classList.remove('active'); penggunaDiedit = null; }
+function perbaruiTampilanKataSandi() { document.getElementById('passwordGroup').style.display = document.getElementById('userRole').value === 'kasir' ? '' : 'none'; }
 
-  currentRow.querySelector(".status-container span:last-child").innerText = newStatus;
-  currentRow.querySelector(".status-dot")
-    .classList.toggle("inactive", newStatus === "Tidak Aktif");
-
-  closeStatusModal();
+async function simpanPengguna(event) {
+  event.preventDefault();
+  const data = { username: document.getElementById('userName').value, role: document.getElementById('userRole').value, password: document.getElementById('userPassword').value };
+  const hasil = penggunaDiedit ? await window.electronAPI.ubahPengguna({ ...data, lamaUsername: penggunaDiedit.username }) : await window.electronAPI.tambahPengguna(data);
+  if (!hasil.success) { document.getElementById('userMessage').textContent = hasil.message; return; }
+  tutupModalPengguna(); await muatPengguna();
 }
 
-// Tutup popup saat klik area gelap di luar kartu
-document.getElementById("statusModal").addEventListener("click", function (e) {
-  if (e.target === this) closeStatusModal();
+document.addEventListener('DOMContentLoaded', async () => {
+  document.getElementById('userForm').addEventListener('submit', simpanPengguna);
+  document.getElementById('userRole').addEventListener('change', perbaruiTampilanKataSandi);
+  document.getElementById('addUserButton').addEventListener('click', bukaTambahPengguna);
+  document.getElementById('searchInput').addEventListener('input', filterTable);
+  document.getElementById('editUserModal').addEventListener('click', e => { if (e.target.id === 'editUserModal') tutupModalPengguna(); });
+  try { await muatPengguna(); } catch (error) { document.getElementById('employeeTableBody').innerHTML = `<tr><td colspan="5">${escapeHtml(error.message)}</td></tr>`; }
 });
