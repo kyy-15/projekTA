@@ -1,16 +1,18 @@
 ﻿<!DOCTYPE html>
 <html lang="id">
+
 <head>
-    <link rel="stylesheet" href="../css/app-theme.css">
-    <link rel="stylesheet" href="../css/sidebar.css">
-    <link rel="stylesheet" href="../fonts/all.min.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pisang Ijo Omah - Stock Opname</title>
     <!-- Google Fonts: Inter, Poppins, Quicksand -->
+    <link rel="stylesheet" href="../css/sidebar.css">
+    <link rel="stylesheet" href="../fonts/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&family=Quicksand:wght@500;600;700&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="../css/stockopname.css">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -38,8 +40,23 @@
         }
     </script>
     <!-- External CSS -->
-    <link rel="stylesheet" href="../css/stockopname.css">
+    <link rel="stylesheet" href="css/stock.css">
+
+    <!-- Kompak: agar halaman muat satu layar tanpa scroll -->
+    <style>
+        #inventoryTableBody td {
+            padding-top: 8px !important;
+            padding-bottom: 8px !important;
+        }
+
+        .aksi-pill-btn {
+            padding: 6px 14px !important;
+            font-size: 16px !important;
+        }
+    </style>
+    <link rel="stylesheet" href="../css/sidebar.css">
 </head>
+
 <body class="h-screen flex overflow-hidden bg-white">
 
     <!-- Mobile Backdrop -->
@@ -50,53 +67,66 @@
 
     <!-- MAIN AREA -->
     <div class="flex-1 flex flex-col min-w-0 overflow-y-auto">
-        
+
         <!-- HEADER BAR -->
-        <header class="bg-white border-b border-[#E0E0E0] px-8 py-5 flex items-center justify-between">
+        <header class="bg-white border-b border-[#E0E0E0] px-8 py-3 flex items-center justify-between">
             <div class="flex items-center gap-4">
                 <button onclick="toggleSidebar()" class="lg:hidden text-slate-600 p-1.5 rounded-lg hover:bg-slate-100">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
                 </button>
-                <h2 class="font-poppins font-medium text-[24px] leading-8 text-black">Manajemen Barang</h2>
+                <h2 class="font-poppins font-medium text-[20px] leading-8 text-black">Manajemen Barang</h2>
             </div>
             <!-- Search bar -->
             <div class="relative w-64 hidden sm:block">
-                <input type="text" id="searchInput" oninput="filterTable()" placeholder="Cari item..." class="w-full pl-9 pr-4 py-2 border border-slate-300 rounded-xl text-sm font-quicksand focus:outline-none focus:border-[#1DDB5C]">
-                <svg class="w-4 h-4 text-slate-400 absolute left-3 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                <input type="text" id="searchInput" oninput="filterTable()" placeholder="Cari item..."
+                    class="w-full pl-9 pr-4 py-2 border border-slate-300 rounded-xl text-sm font-quicksand focus:outline-none focus:border-[#1DDB5C]">
+                <svg class="w-4 h-4 text-slate-400 absolute left-3 top-3" fill="none" stroke="currentColor"
+                    viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
             </div>
         </header>
 
         <!-- MAIN CONTENT CANVAS -->
-        <main class="flex-1 p-6 md:p-12 max-w-[1100px] w-full mx-auto space-y-8">
-            
+        <main class="flex-1 p-4 md:p-6 max-w-[1100px] w-full mx-auto space-y-4">
+
             <!-- SECTION 1: TAB BUTTONS (Daftar Jenis & supplier) -->
-            <div class="flex items-center gap-6">
-                <button id="tab-jenis" onclick="switchTab('jenis')" class="btn-daftar-jenis active px-8 py-3.5 rounded-[15px] font-poppins font-bold text-[24px] leading-none transition-all">
+            <div class="flex items-center gap-4">
+                <button id="tab-jenis" onclick="switchTab('jenis')"
+                    class="btn-daftar-jenis active px-6 py-2 rounded-[12px] font-poppins font-bold text-[18px] leading-none transition-all">
                     Daftar Jenis
                 </button>
 
-                <button id="tab-supplier" onclick="switchTab('supplier')" class="btn-supplier px-8 py-3.5 rounded-[15px] font-poppins font-bold text-[24px] leading-none transition-all">
+                <button id="tab-supplier" onclick="switchTab('supplier')"
+                    class="btn-supplier px-6 py-2 rounded-[12px] font-poppins font-bold text-[18px] leading-none transition-all">
                     Pemasuk
                 </button>
             </div>
 
             <!-- SECTION 2: ADD BUTTON -->
             <div>
-                <button onclick="openAddModal()" class="btn-tambah-stok flex items-center gap-3 px-6 py-3 rounded-[15px] text-white font-poppins font-bold text-[24px]">
-                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/></svg>
+                <button onclick="openAddModal()"
+                    class="btn-tambah-stok flex items-center gap-2 px-5 py-2 rounded-[12px] text-white font-poppins font-bold text-[18px]">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4" />
+                    </svg>
                     Tambah Stok Barang
                 </button>
             </div>
 
             <!-- SECTION 3: TABLE -->
             <div class="overflow-x-auto">
-                <table class="w-full font-poppins text-[24px]">
+                <table class="w-full font-poppins text-[18px]">
                     <thead>
                         <tr class="table-row-divider">
-                            <th id="thNama" class="text-left pb-5 pr-6 font-medium text-black">Nama Barang</th>
-                            <th class="text-left pb-5 px-6 font-medium text-black">stok<br>saat ini</th>
-                            <th class="text-left pb-5 px-6 font-medium text-black">stok<br>minimum</th>
-                            <th class="text-center pb-5 pl-6 font-medium text-black">Aksi</th>
+                            <th id="thNama" class="text-left pb-3 pr-6 font-medium text-black">Nama Barang</th>
+                            <th class="text-left pb-3 px-6 font-medium text-black">stok<br>saat ini</th>
+                            <th class="text-left pb-3 px-6 font-medium text-black">stok<br>minimum</th>
+                            <th class="text-center pb-3 pl-6 font-medium text-black">Aksi</th>
                         </tr>
                     </thead>
                     <tbody id="inventoryTableBody">
@@ -113,41 +143,50 @@
             <div class="flex items-center justify-between">
                 <h3 id="modalTitle" class="font-bold text-[22px] text-black">Tambah Stok Barang</h3>
                 <button onclick="closeModal()" class="text-slate-400 hover:text-slate-700 transition-colors">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M6 18L18 6M6 6l12 12" />
+                    </svg>
                 </button>
             </div>
             <form id="itemForm" onsubmit="handleFormSubmit(event)" class="space-y-4">
                 <input type="hidden" id="editingItemId">
                 <div class="space-y-1.5">
                     <label id="labelNama" class="block text-slate-600 text-[15px] font-medium">Nama Barang</label>
-                    <input type="text" id="itemName" required placeholder="Contoh: Pisang Ijo" class="w-full px-4 py-3 border border-slate-300 rounded-xl text-[15px] focus:outline-none focus:border-[#1DDB5C]">
+                    <input type="text" id="itemName" required placeholder="Contoh: Pisang Ijo"
+                        class="w-full px-4 py-3 border border-slate-300 rounded-xl text-[15px] focus:outline-none focus:border-[#1DDB5C]">
                 </div>
                 <div class="grid grid-cols-2 gap-4">
                     <div class="space-y-1.5">
                         <label class="block text-slate-600 text-[15px] font-medium">Stok Saat Ini</label>
-                        <input type="number" id="itemQty" required min="0" placeholder="0" class="w-full px-4 py-3 border border-slate-300 rounded-xl text-[15px] focus:outline-none focus:border-[#1DDB5C]">
+                        <input type="number" id="itemQty" required min="0" placeholder="0"
+                            class="w-full px-4 py-3 border border-slate-300 rounded-xl text-[15px] focus:outline-none focus:border-[#1DDB5C]">
                     </div>
                     <div class="space-y-1.5">
                         <label class="block text-slate-600 text-[15px] font-medium">Stok Minimum</label>
-                        <input type="number" id="itemMinQty" required min="0" placeholder="0" class="w-full px-4 py-3 border border-slate-300 rounded-xl text-[15px] focus:outline-none focus:border-[#1DDB5C]">
+                        <input type="number" id="itemMinQty" required min="0" placeholder="0"
+                            class="w-full px-4 py-3 border border-slate-300 rounded-xl text-[15px] focus:outline-none focus:border-[#1DDB5C]">
                     </div>
                 </div>
                 <div class="space-y-1.5">
                     <label class="block text-slate-600 text-[15px] font-medium">Satuan</label>
-                    <select id="itemUnit" class="w-full px-4 py-3 border border-slate-300 rounded-xl text-[15px] focus:outline-none focus:border-[#1DDB5C]">
-                        <option value="Kg">Kg</option>
-                        <option value="L">L</option>
-                        <option value="Pcs">Pcs</option>
-                        <option value="Gr">Gr</option>
+                    <select id="itemUnit"
+                        class="w-full px-4 py-3 border border-slate-300 rounded-xl text-[15px] focus:outline-none focus:border-[#1DDB5C]">
+                        <option value="Kg">kg</option>
+                        <option value="L">l</option>
+                        <option value="Pcs">pcs</option>
+                        <option value="Gr">gr</option>
                         <option value="ml">ml</option>
                     </select>
                 </div>
 
                 <div class="pt-4 flex items-center justify-end gap-3">
-                    <button type="button" onclick="closeModal()" class="px-5 py-2.5 border border-slate-300 rounded-xl font-poppins font-semibold text-slate-600 hover:bg-slate-100">
+                    <button type="button" onclick="closeModal()"
+                        class="px-5 py-2.5 border border-slate-300 rounded-xl font-poppins font-semibold text-slate-600 hover:bg-slate-100">
                         Batal
                     </button>
-                    <button type="submit" class="px-6 py-2.5 bg-[#1DDB5C] hover:bg-[#19cc54] text-white font-poppins font-bold rounded-xl shadow-md">
+                    <button type="submit"
+                        class="px-6 py-2.5 bg-[#1DDB5C] hover:bg-[#19cc54] text-white font-poppins font-bold rounded-xl shadow-md">
                         Simpan
                     </button>
                 </div>
@@ -156,32 +195,35 @@
     </div>
 
     <!-- ACTION DROPDOWN POPOVER MENU -->
-    <div id="actionPopover" class="fixed hidden z-50 bg-white border border-slate-200 rounded-xl shadow-xl w-48 py-2 font-poppins text-sm">
-        <button onclick="triggerEdit()" class="w-full text-left px-4 py-2 hover:bg-emerald-50 text-slate-700 font-medium flex items-center gap-2">
-            <svg class="w-4 h-4 text-[#1DDB5C]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+    <div id="actionPopover"
+        class="fixed hidden z-50 bg-white border border-slate-200 rounded-xl shadow-xl w-48 py-2 font-poppins text-sm">
+        <button onclick="triggerEdit()"
+            class="w-full text-left px-4 py-2 hover:bg-emerald-50 text-slate-700 font-medium flex items-center gap-2">
+            <svg class="w-4 h-4 text-[#1DDB5C]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+            </svg>
             Edit Stok
         </button>
-        <button onclick="triggerRestock()" class="w-full text-left px-4 py-2 hover:bg-emerald-50 text-slate-700 font-medium flex items-center gap-2">
-            <svg class="w-4 h-4 text-[#1DDB5C]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
-            Tambah Qty
-        </button>
         <div class="border-t border-slate-100 my-1"></div>
-        <button onclick="triggerDelete()" class="w-full text-left px-4 py-2 hover:bg-red-50 text-red-600 font-medium flex items-center gap-2">
-            <svg class="w-4 h-4 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+        <button onclick="triggerDelete()"
+            class="w-full text-left px-4 py-2 hover:bg-red-50 text-red-600 font-medium flex items-center gap-2">
+            <svg class="w-4 h-4 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+            </svg>
             Hapus Item
         </button>
     </div>
 
     <!-- TOAST MESSAGES -->
-    <div id="toast" class="fixed bottom-6 right-6 z-50 hidden px-5 py-3 rounded-xl bg-slate-900 text-white font-poppins text-sm shadow-xl flex items-center gap-3">
+    <div id="toast"
+        class="fixed bottom-6 right-6 z-50 hidden px-5 py-3 rounded-xl bg-slate-900 text-white font-poppins text-sm shadow-xl flex items-center gap-3">
         <span id="toast-text">Pesan</span>
     </div>
 
     <script src="../js/stockopname.js"></script>
-    <script src="../js/header.js"></script>
     <script src="../js/sidebar.js"></script>
 </body>
+
 </html>
-
-
-

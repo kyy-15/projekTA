@@ -6,9 +6,10 @@
   --primary: #1DDB5C;
   --primary-dark: #13903D;
   --primary-light: #97F2B5;
-  --primary-table-bg: #E3FCEF;
-  --role-badge-bg: rgba(74, 255, 134, 0.32);
-  --role-badge-text: #09E251;
+  /* Disamakan dengan hijau sidebar (item aktif) */
+  --primary-table-bg: var(--primary-light);
+  --role-badge-bg: var(--primary-light);
+  --role-badge-text: var(--primary-dark);
   --edit-btn-bg: rgba(9, 226, 81, 0.25);
   --edit-btn-icon: #09E251;
   --delete-btn-bg: rgba(255, 17, 0, 0.2);
@@ -20,7 +21,6 @@
   --border-color: #E0E0E0;
   --shadow-sm: 0px 4px 12px rgba(0, 0, 0, 0.05);
   --font-poppins: 'Poppins', sans-serif;
-  --font-inter: 'Inter', sans-serif;
 }
 
 * {
@@ -30,7 +30,7 @@
 }
 
 body {
-  font-family: 'Poppins', sans-serif;
+  font-family: var(--font-poppins);
   background-color: var(--bg-main);
   color: var(--text-dark);
   display: flex;
@@ -47,6 +47,140 @@ body {
   min-height: 100vh;
 }
 
+/* Sidebar Navigation */
+.sidebar {
+  width: 280px;
+  background: var(--bg-sidebar);
+  border-right: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  padding: 24px 16px;
+  flex-shrink: 0;
+}
+
+.brand-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 24px;
+  margin-bottom: 12px;
+}
+
+.brand-logo-icon {
+  width: 45px;
+  height: 45px;
+  background-color: var(--primary-dark);
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.brand-title {
+  font-family: var(--font-poppins);
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--primary);
+  line-height: 1.2;
+}
+
+.nav-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 15px;
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--text-dark);
+  font-size: 15px;
+  font-weight: 400;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.nav-item svg {
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  min-height: 20px;
+  flex-shrink: 0;
+}
+
+.nav-item:hover {
+  background-color: #F5F7F9;
+}
+
+.nav-item.active {
+  background-color: var(--primary-light);
+  color: var(--primary-dark);
+  font-weight: 500;
+}
+
+.nav-icon {
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+}
+
+.nav-item.active .nav-icon {
+  color: var(--primary-dark);
+}
+
+.nav-badge {
+  margin-left: auto;
+  background: #F44336;
+  color: white;
+  font-size: 12px;
+  font-family: var(--font-poppins);
+  font-weight: 500;
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  padding-top: 16px;
+}
+
+.btn-logout {
+  width: 100%;
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-family: var(--font-inter);
+  font-size: 15px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.btn-logout:hover {
+  opacity: 0.9;
+}
+
+.logout-icon {
+  width: 20px;
+  height: 20px;
+  background: transparent;
+  display: inline-block;
+}
 
 /* ==========================================================================
    3. MAIN CONTENT AREA
@@ -70,7 +204,7 @@ body {
 }
 
 .top-header h1 {
-  font-family: 'Poppins', sans-serif;
+  font-family: var(--font-poppins);
   font-size: 24px;
   font-weight: 500;
   color: #000000;
@@ -96,7 +230,7 @@ body {
   box-shadow: 0px 4px 4px rgba(70, 186, 47, 0.25);
   border-radius: 10px;
   padding: 14px 28px;
-  font-family: 'Poppins', sans-serif;
+  font-family: var(--font-poppins);
   font-size: 20px;
   font-weight: 500;
   color: #000000;
@@ -131,7 +265,7 @@ body {
   border: none;
   outline: none;
   width: 100%;
-  font-family: 'Poppins', sans-serif;
+  font-family: var(--font-poppins);
   font-size: 18px;
   color: #000;
 }
@@ -142,7 +276,7 @@ body {
 
 /* Table Section Title */
 .section-title {
-  font-family: 'Poppins', sans-serif;
+  font-family: var(--font-poppins);
   font-size: 28px;
   font-weight: 600;
   color: #000000;
@@ -171,7 +305,7 @@ body {
 }
 
 .custom-table th {
-  font-family: 'Poppins', sans-serif;
+  font-family: var(--font-poppins);
   font-size: 16px;
   font-weight: 500;
   color: #000000;
@@ -199,7 +333,7 @@ body {
 .custom-table td {
   padding: 18px 20px;
   vertical-align: middle;
-  font-family: 'Poppins', sans-serif;
+  font-family: var(--font-poppins);
   border-bottom: 1px solid #000000;
 }
 
@@ -247,6 +381,9 @@ body {
   height: 14px;
   background-color: #36EE4E;
   border-radius: 2px;
+}
+.status-dot.inactive {
+  background-color: #9CA3AF;
 }
 
 /* Action Icon Buttons */
@@ -327,7 +464,7 @@ body {
 }
 
 .modal-header h3 {
-  font-family: 'Poppins', sans-serif;
+  font-family: var(--font-poppins);
   font-size: 20px;
   font-weight: 600;
 }
@@ -346,7 +483,7 @@ body {
 
 .form-group label {
   display: block;
-  font-family: 'Poppins', sans-serif;
+  font-family: var(--font-poppins);
   font-size: 14px;
   margin-bottom: 6px;
   font-weight: 500;
@@ -364,7 +501,7 @@ body {
   padding: 10px 14px;
   border: 1px solid var(--border-color);
   border-radius: 8px;
-  font-family: 'Poppins', sans-serif;
+  font-family: var(--font-poppins);
   font-size: 14px;
 }
 
@@ -381,7 +518,7 @@ body {
   border: none;
   padding: 10px 20px;
   border-radius: 8px;
-  font-family: 'Poppins', sans-serif;
+  font-family: var(--font-poppins);
   font-weight: 500;
   cursor: pointer;
 }
@@ -392,7 +529,7 @@ body {
   border: none;
   padding: 10px 20px;
   border-radius: 8px;
-  font-family: 'Poppins', sans-serif;
+  font-family: var(--font-poppins);
   font-weight: 500;
   cursor: pointer;
 }
@@ -401,6 +538,9 @@ body {
    6. RESPONSIVE DESIGN
    ========================================================================== */
 @media (max-width: 1024px) {
+  .sidebar {
+    width: 240px;
+  }
   .content-body {
     padding: 24px;
   }
@@ -417,7 +557,19 @@ body {
   .app-container {
     flex-direction: column;
   }
+  .sidebar {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid var(--border-color);
+  }
   .table-container {
     overflow-x: auto;
   }
 }
+
+.top-header { height: 60px; }
+.content-body { padding: 16px 40px; }
+.controls-row { margin-bottom: 16px; }
+.section-title { font-size: 24px; margin-bottom: 12px; }
+.custom-table td { padding: 8px 20px; }
+.role-badge { padding: 6px 20px; }

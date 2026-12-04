@@ -24,7 +24,7 @@
 }
 
 body {
-  font-family: 'Poppins', sans-serif;
+  font-family: var(--font-inter);
   background-color: var(--bg-main);
   color: var(--text-dark);
   display: flex;
@@ -54,7 +54,7 @@ body {
 }
 
 .page-title {
-  font-family: 'Poppins', sans-serif;
+  font-family: var(--font-poppins);
   font-size: 48px;
   font-weight: 600;
   color: var(--text-dark);
@@ -83,7 +83,7 @@ body {
   border-radius: 10px;
   border: 1px solid rgba(0, 0, 0, 0.31);
   box-shadow: 0px 4px 4px rgba(70, 186, 47, 0.25);
-  font-family: 'Poppins', sans-serif;
+  font-family: var(--font-poppins);
   font-size: 22px;
   font-weight: 600;
   display: flex;
@@ -131,7 +131,7 @@ body {
 }
 
 .notification-title {
-  font-family: 'Poppins', sans-serif;
+  font-family: var(--font-poppins);
   font-size: 24px;
   font-weight: 600;
   color: var(--text-dark);
@@ -139,7 +139,7 @@ body {
 }
 
 .notification-body {
-  font-family: 'Poppins', sans-serif;
+  font-family: var(--font-poppins);
   font-size: 16px;
   font-weight: 400;
   color: var(--text-dark);
@@ -148,7 +148,7 @@ body {
 
 .no-notifications {
   display: none;
-  font-family: 'Poppins', sans-serif;
+  font-family: var(--font-poppins);
   font-size: 18px;
   color: var(--text-muted);
   padding: 40px 0;
@@ -176,6 +176,11 @@ body {
   .app-container {
     flex-direction: column;
   }
+  .sidebar {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid var(--border-color);
+  }
   .filter-container {
     gap: 10px;
   }
@@ -184,3 +189,13 @@ body {
     min-width: 120px;
   }
 }
+
+.main-wrapper { padding: 24px 40px; }
+.page-title { font-size: 32px; margin-bottom: 12px; }
+.title-divider { margin-bottom: 16px; }
+.filter-container { margin-bottom: 20px; }
+.filter-tab { height: 44px; font-size: 18px; }
+.notifications-list { gap: 14px; }
+.notification-card { padding: 14px 24px; }
+.notification-title { font-size: 20px; margin-bottom: 6px; }
+.notification-body { font-size: 15px; }

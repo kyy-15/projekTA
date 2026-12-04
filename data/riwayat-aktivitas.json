@@ -639,5 +639,29 @@
     "pengguna": "kasir01",
     "jabatan": "kasir",
     "aktivitas": "Login ke dalam sistem"
+  },
+  {
+    "no": 68,
+    "tanggal": "2026-12-03",
+    "waktu": "21:21",
+    "pengguna": "oma",
+    "jabatan": "owner",
+    "aktivitas": "Login ke dalam sistem"
+  },
+  {
+    "no": 69,
+    "tanggal": "2026-12-03",
+    "waktu": "21:38",
+    "pengguna": "oma",
+    "jabatan": "owner",
+    "aktivitas": "Login ke dalam sistem"
+  },
+  {
+    "no": 70,
+    "tanggal": "2026-12-04",
+    "waktu": "07:15",
+    "pengguna": "oma",
+    "jabatan": "owner",
+    "aktivitas": "Login ke dalam sistem"
   }
 ]

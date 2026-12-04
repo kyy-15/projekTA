@@ -1,39 +1,40 @@
 ﻿<!DOCTYPE html>
 <html lang="id">
+
 <head>
-    <link rel="stylesheet" href="../css/app-theme.css">
-    <link rel="stylesheet" href="../css/sidebar.css">
-    <link rel="stylesheet" href="../fonts/all.min.css">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Laporan Keuangan - Es Pisang Ijo Omah</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="../fonts/all.min.css">
+  <link rel="stylesheet" href="../css/sidebar.css">
+  <link rel="stylesheet" href="../css/app-theme.css">
   <link rel="stylesheet" href="../css/laporankeuangan.css">
+
 </head>
-<body>
+
+<body data-role="owner">
   <div class="app">
 
     <!-- SIDEBAR -->
-<div id="sidebar-container"></div>
+    <div id="sidebar-container"></div>
 
     <!-- MAIN -->
     <main class="main">
       <header class="topbar">
         <div class="title">
-          <svg class="title-ico" viewBox="0 0 24 24" width="44" height="44" fill="#1f9d47"><rect x="2" y="12" width="5" height="10" rx="1.5"/><rect x="9.5" y="3" width="5" height="19" rx="1.5"/><rect x="17" y="8" width="5" height="14" rx="1.5"/></svg>
+          <svg class="title-ico" viewBox="0 0 24 24" width="44" height="44" fill="#1f9d47">
+            <rect x="2" y="12" width="5" height="10" rx="1.5" />
+            <rect x="9.5" y="3" width="5" height="19" rx="1.5" />
+            <rect x="17" y="8" width="5" height="14" rx="1.5" />
+          </svg>
           <div>
             <h2>Laporan Keuangan</h2>
             <p>Pantau pemasukan dan pengeluaran outlet Anda</p>
           </div>
         </div>
         <div class="top-right">
-          <div class="date-pill">
-            <span><i class="fa-solid fa-calendar-days"></i></span>
-            <span id="dateText">27-11-2026</span>
-            <span class="chev"><i class="fa-solid fa-cloud"></i></span>
-          </div>
           <div class="user">
-            <div class="avatar"><span class="online"></span><i class="fa-solid fa-user-tie"></i></div>
+            <div class="avatar"><span class="online"></span><i class="fa-solid fa-user"></i></div>
             <div class="user-info"><strong>Heri Sugeng</strong><small>owner</small></div>
           </div>
         </div>
@@ -41,9 +42,9 @@
 
       <!-- TABS -->
       <div class="tabs" id="tabs">
-        <button class="tab active" data-period="harian"><i class="fa-solid fa-calendar-days"></i> Harian</button>
-        <button class="tab" data-period="mingguan"><i class="fa-solid fa-calendar-days"></i> Mingguan</button>
-        <button class="tab" data-period="bulanan"><i class="fa-solid fa-calendar-days"></i> Bulanan</button>
+        <button class="tab active" data-period="harian"><i class="fa-solid fa-calendar-days"></i>Harian</button>
+        <button class="tab" data-period="mingguan"><i class="fa-solid fa-calendar-days"></i>Mingguan</button>
+        <button class="tab" data-period="bulanan"><i class="fa-solid fa-calendar-days"></i>Bulanan</button>
       </div>
 
       <!-- SUMMARY -->
@@ -56,6 +57,7 @@
             <small id="saldoAwal">Saldo awal periode Rp 800.000</small>
           </div>
           <div class="leaf"></div>
+          <i class="fa-solid fa-leaf leaf-ico"></i>
         </div>
 
         <div class="stats">
@@ -68,7 +70,7 @@
             <div><span>Pengeluaran</span><strong id="expense">Rp 320.000</strong></div>
           </div>
           <div class="card stat">
-            <div class="stat-ico green"><i class="fa-solid fa-chart-bar"></i></div>
+            <div class="stat-ico green"><i class="fa-solid fa-chart-simple"></i></div>
             <div><span>Laba</span><strong id="profit">Rp 930.000</strong></div>
           </div>
           <div class="card stat">
@@ -82,7 +84,7 @@
       <section class="charts">
         <div class="card chart-card">
           <div class="card-head">
-            <h4><span class="h-ico"><i class="fa-solid fa-chart-bar"></i></span> Grafik Keuangan</h4>
+            <h4><span class="h-ico"><i class="fa-solid fa-chart-simple"></i></span> Grafik Keuangan</h4>
             <div class="legend">
               <span><i class="dot g"></i>Pemasukan</span>
               <span><i class="dot r"></i>Pengeluaran</span>
@@ -96,7 +98,7 @@
 
         <div class="card donut-card">
           <div class="card-head">
-            <h4><span class="h-ico"><i class="fa-solid fa-briefcase"></i></span> Pengeluaran per Kategori</h4>
+            <h4><span class="h-ico"><i class="fa-solid fa-wallet"></i></span> Pengeluaran per Kategori</h4>
           </div>
           <div class="donut-wrap">
             <div class="donut" id="donut">
@@ -111,8 +113,8 @@
       <section class="bottom">
         <div class="card tx-card">
           <div class="card-head">
-            <h4><span class="h-ico"><i class="fa-solid fa-bars"></i></span> Riwayat Transaksi</h4>
-            <a href="#" class="see-all">Lihat Semua <i class="fa-solid fa-arrow-right"></i></a>
+            <h4><span class="h-ico"><i class="fa-solid fa-list-ul"></i></span> Riwayat Transaksi</h4>
+            <a href="#" class="see-all">Lihat Semua â†’</a>
           </div>
           <div class="chips" id="chips">
             <button class="chip active" data-filter="all">Semua</button>
@@ -122,7 +124,13 @@
           <div class="table-wrap">
             <table>
               <thead>
-                <tr><th>Tanggal</th><th>Keterangan</th><th>Kategori</th><th>Jumlah</th><th class="c">Jenis</th></tr>
+                <tr>
+                  <th>Tanggal</th>
+                  <th>Keterangan</th>
+                  <th>Kategori</th>
+                  <th>Jumlah</th>
+                  <th class="c">Jenis</th>
+                </tr>
               </thead>
               <tbody id="txBody"></tbody>
             </table>
@@ -135,12 +143,12 @@
               <div class="export-ico"><i class="fa-solid fa-file-lines"></i></div>
               <div>
                 <strong>Export Laporan</strong>
-                <p>Download laporan keuangan dalam format CSV</p>
+                <p>Download laporan keuangan dalam format Excel</p>
               </div>
             </div>
-            <button class="btn btn-dark" id="btnExport"><i class="fa-solid fa-download"></i> Export CSV</button>
+            <button class="btn btn-dark" id="btnExport"><i class="fa-solid fa-download"></i>Export Excel</button>
           </div>
-          <button class="btn btn-big" id="btnAdd"><i class="fa-solid fa-plus"></i> Catat Transaksi</button>
+          <button class="btn btn-big" id="btnAdd"><i class="fa-solid fa-plus"></i>Catat Transaksi</button>
         </div>
       </section>
     </main>
@@ -172,11 +180,9 @@
     </form>
   </div>
 
+  <div class="cal-pop" id="calPop"></div>
   <script src="../js/laporankeuangan.js"></script>
-    <script src="../js/header.js"></script>
-    <script src="../js/sidebar.js"></script>
+  <script src="../js/sidebar.js"></script>
 </body>
+
 </html>
-
-
-

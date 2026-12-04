@@ -35,21 +35,35 @@
     }
 
     // Action Row Functions
-    function editRow(btn) {
-      const tr = btn.closest("tr");
-      const name = tr.cells[0].innerText;
-      const role = tr.cells[1].innerText;
-      
-      const newName = prompt("Edit Nama Karyawan:", name);
-      if (newName !== null && newName.trim() !== "") {
-        tr.cells[0].innerText = newName.trim();
-      }
-    }
+    let currentRow = null;
 
-    function deleteRow(btn) {
-      const tr = btn.closest("tr");
-      const name = tr.cells[0].innerText;
-      if (confirm(`Apakah Anda yakin ingin menghapus akun ${name}?`)) {
-        tr.remove();
-      }
-    }
+function editRow(btn) {
+  currentRow = btn.closest("tr");
+  const name = currentRow.cells[0].innerText.trim();
+  const status = currentRow.querySelector(".status-container span:last-child").innerText.trim();
+
+  document.getElementById("statusEmployeeName").value = name;
+  document.getElementById("statusSelect").value = status;
+  document.getElementById("statusModal").classList.add("active");
+}
+
+function closeStatusModal() {
+  document.getElementById("statusModal").classList.remove("active");
+  currentRow = null;
+}
+
+function saveStatus() {
+  if (!currentRow) return;
+  const newStatus = document.getElementById("statusSelect").value;
+
+  currentRow.querySelector(".status-container span:last-child").innerText = newStatus;
+  currentRow.querySelector(".status-dot")
+    .classList.toggle("inactive", newStatus === "Tidak Aktif");
+
+  closeStatusModal();
+}
+
+// Tutup popup saat klik area gelap di luar kartu
+document.getElementById("statusModal").addEventListener("click", function (e) {
+  if (e.target === this) closeStatusModal();
+});

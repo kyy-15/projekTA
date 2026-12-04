@@ -1,9 +1,7 @@
 ﻿<!DOCTYPE html>
 <html lang="id">
+
 <head>
-    <link rel="stylesheet" href="../css/app-theme.css">
-    <link rel="stylesheet" href="../css/sidebar.css">
-    <link rel="stylesheet" href="../fonts/all.min.css">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pisang Ijo Omah - Manajemen Pengguna</title>
@@ -11,38 +9,36 @@
   <!-- Google Fonts: Inter & Poppins -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/manajemenpengguna.css">
-
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
-      tailwind.config = {
-          theme: {
-              extend: {
-                  colors: {
-                      brand: {
-                          green: '#1DDB5C',
-                          darkGreen: '#13903D',
-                          activeBg: '#97F2B5',
-                          lightBg: 'rgba(29, 219, 92, 0.25)',
-                          badgeRed: '#F44336'
-                      },
-                      darkText: '#1F374C'
-                  },
-                  fontFamily: {
-                      inter: ['Inter', 'sans-serif'],
-                      poppins: ['Poppins', 'sans-serif']
-                  }
-              }
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              green: '#1DDB5C',
+              darkGreen: '#13903D',
+              activeBg: '#97F2B5',
+              lightBg: 'rgba(29, 219, 92, 0.25)',
+              badgeRed: '#F44336'
+            },
+            darkText: '#1F374C'
+          },
+          fontFamily: {
+            inter: ['Inter', 'sans-serif'],
+            poppins: ['Poppins', 'sans-serif']
           }
+        }
       }
+    }
   </script>
-
-  <!-- External CSS -->
-  <link rel="stylesheet" href="../css/manajemenpengguna.css">
   <link rel="stylesheet" href="../css/sidebar.css">
+  <link rel="stylesheet" href="../fonts/all.min.css">
+
 </head>
+
 <body class="h-screen flex overflow-hidden bg-white">
 
   <div class="app-container flex w-full h-screen overflow-hidden">
@@ -52,27 +48,30 @@
 
     <!-- MAIN CONTENT AREA -->
     <main class="main-wrapper flex-1 flex flex-col min-w-0 h-screen overflow-y-auto">
-      
+
       <!-- TOP HEADER -->
       <header class="top-header" style="display: flex; align-items: center; gap: 16px;">
         <button type="button" onclick="toggleSidebar()" class="mobile-toggle-btn" aria-label="Toggle Menu">
-          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
         </button>
         <h1>Manajemen Pengguna</h1>
       </header>
 
       <!-- CONTENT BODY -->
       <section class="content-body">
-        
+
         <!-- CONTROL BAR -->
         <div class="controls-row">
-          
+
           <div class="search-box">
             <svg class="search-icon" viewBox="0 0 24 24">
               <circle cx="11" cy="11" r="8"></circle>
               <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
             </svg>
-            <input type="text" id="searchInput" class="search-input" placeholder="Cari pengguna..." onkeyup="filterTable()">
+            <input type="text" id="searchInput" class="search-input" placeholder="Cari pengguna..."
+              onkeyup="filterTable()">
           </div>
         </div>
 
@@ -85,7 +84,7 @@
             <thead>
               <tr>
                 <th>Nama Karyawan</th>
-                <th>Role</th>
+                <th>Peran</th>
                 <th>Terakhir Login</th>
                 <th>Status</th>
                 <th>Aksi</th>
@@ -105,10 +104,16 @@
                 <td>
                   <div class="action-group">
                     <button class="btn-action-icon btn-edit" title="Edit" onclick="editRow(this)">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                      </svg>
                     </button>
                     <button class="btn-action-icon btn-delete" title="Hapus" onclick="deleteRow(this)">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <polyline points="3 6 5 6 21 6"></polyline>
+                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                      </svg>
                     </button>
                   </div>
                 </td>
@@ -127,10 +132,16 @@
                 <td>
                   <div class="action-group">
                     <button class="btn-action-icon btn-edit" title="Edit" onclick="editRow(this)">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                      </svg>
                     </button>
                     <button class="btn-action-icon btn-delete" title="Hapus" onclick="deleteRow(this)">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <polyline points="3 6 5 6 21 6"></polyline>
+                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                      </svg>
                     </button>
                   </div>
                 </td>
@@ -149,10 +160,16 @@
                 <td>
                   <div class="action-group">
                     <button class="btn-action-icon btn-edit" title="Edit" onclick="editRow(this)">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                      </svg>
                     </button>
                     <button class="btn-action-icon btn-delete" title="Hapus" onclick="deleteRow(this)">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <polyline points="3 6 5 6 21 6"></polyline>
+                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                      </svg>
                     </button>
                   </div>
                 </td>
@@ -171,10 +188,16 @@
                 <td>
                   <div class="action-group">
                     <button class="btn-action-icon btn-edit" title="Edit" onclick="editRow(this)">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                      </svg>
                     </button>
                     <button class="btn-action-icon btn-delete" title="Hapus" onclick="deleteRow(this)">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <polyline points="3 6 5 6 21 6"></polyline>
+                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                      </svg>
                     </button>
                   </div>
                 </td>
@@ -193,10 +216,16 @@
                 <td>
                   <div class="action-group">
                     <button class="btn-action-icon btn-edit" title="Edit" onclick="editRow(this)">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                      </svg>
                     </button>
                     <button class="btn-action-icon btn-delete" title="Hapus" onclick="deleteRow(this)">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <polyline points="3 6 5 6 21 6"></polyline>
+                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                      </svg>
                     </button>
                   </div>
                 </td>
@@ -215,10 +244,16 @@
                 <td>
                   <div class="action-group">
                     <button class="btn-action-icon btn-edit" title="Edit" onclick="editRow(this)">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                      </svg>
                     </button>
                     <button class="btn-action-icon btn-delete" title="Hapus" onclick="deleteRow(this)">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <polyline points="3 6 5 6 21 6"></polyline>
+                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                      </svg>
                     </button>
                   </div>
                 </td>
@@ -240,7 +275,7 @@
         <button class="btn-close" onclick="closePermissionModal()">&times;</button>
       </div>
       <div class="form-group">
-        <label>Pilih Role</label>
+        <label>Pilih Peran</label>
         <select class="form-control" id="permRole">
           <option value="Kasir">Kasir</option>
           <option value="Admin">Admin</option>
@@ -262,11 +297,33 @@
     </div>
   </div>
 
+  <!-- MODAL UBAH STATUS -->
+  <div class="modal-overlay" id="statusModal">
+    <div class="modal-card" style="max-width: 400px;">
+      <div class="modal-header">
+        <h3>Ubah Status Akun</h3>
+        <button class="btn-close" onclick="closeStatusModal()">&times;</button>
+      </div>
+      <div class="form-group">
+        <label>Nama Karyawan</label>
+        <input type="text" class="form-control" id="statusEmployeeName" readonly>
+      </div>
+      <div class="form-group">
+        <label>Status</label>
+        <select class="form-control" id="statusSelect">
+          <option value="Aktif">Aktif</option>
+          <option value="Tidak Aktif">Tidak Aktif</option>
+        </select>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-cancel" onclick="closeStatusModal()">Batal</button>
+        <button class="btn-submit" onclick="saveStatus()">Simpan</button>
+      </div>
+    </div>
+  </div>
+
   <script src="../js/sidebar.js"></script>
   <script src="../js/manajemenpengguna.js"></script>
 </body>
+
 </html>
-
-
-
-

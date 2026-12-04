@@ -11,7 +11,6 @@ h3{
 }
 
 .dashboard-wrapper {
-    display: flex;
     min-height: 100vh;
 }
 
