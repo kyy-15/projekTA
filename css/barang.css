@@ -276,6 +276,29 @@ body {
     gap: 12px;
 }
 
+.stock-action {
+    border: none;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--white);
+    white-space: nowrap;
+}
+
+.btn-danger { background-color: #dc3545; }
+.btn-success { background-color: #198754; }
+
+.stock-modal-box select,
+.stock-modal-box input {
+    border: 1px solid var(--stroke);
+    padding: 10px 14px;
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+    width: 100%;
+}
+
 .btn-primary {
     background-color: var(--primary);
     color: var(--white);

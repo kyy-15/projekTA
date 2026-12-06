@@ -24,6 +24,7 @@ contextBridge.exposeInMainWorld('electronAPI', {
   logActivity: (user, role, activity) => ipcRenderer.invoke('log-activity', { user, role, activity }),
   exportTransactions: (payload) => ipcRenderer.invoke('export-transactions', payload),
   getBarang: () => ipcRenderer.invoke('get-barang'),
+  updateStock: (payload) => ipcRenderer.invoke('update-stock', payload),
   saveBarang: (payload) => ipcRenderer.invoke('save-barang', payload),
   getAllMenu: () => ipcRenderer.invoke('get-all-menu'),
   getCategories: () => ipcRenderer.invoke('get-categories'),

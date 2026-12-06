@@ -102,3 +102,50 @@ a{
 .btn-logout:hover {
     background-color: var(--primary-dark);
 }
+
+.logout-modal[hidden] { display: none; }
+.logout-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(31, 55, 76, 0.45);
+}
+.logout-modal-card {
+    width: min(420px, 100%);
+    padding: 30px;
+    text-align: center;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.2);
+    font-family: 'Poppins', sans-serif;
+}
+.logout-modal-icon {
+    width: 52px;
+    height: 52px;
+    margin: 0 auto 14px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    color: #fff;
+    background: #dc3545;
+    font-size: 22px;
+}
+.logout-modal-card h2 { margin: 0 0 8px; color: #1f374c; font-size: 20px; }
+.logout-modal-card p { margin: 0 0 24px; color: #5d7285; font-size: 14px; }
+.logout-modal-actions { display: flex; justify-content: center; gap: 12px; }
+.logout-modal-actions button {
+    min-width: 120px;
+    padding: 10px 16px;
+    border: 0;
+    border-radius: 8px;
+    color: #fff;
+    font: 600 14px 'Poppins', sans-serif;
+    cursor: pointer;
+}
+.logout-cancel { background: #7c8791; }
+.logout-confirm { background: #dc3545; }
+.logout-modal-actions button:hover { filter: brightness(0.94); }

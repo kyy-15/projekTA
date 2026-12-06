@@ -198,6 +198,12 @@ ipcMain.handle('login', async (event, credentials) => {
 
     const user = users.find((item) => item && item.username === username && item.password === password);
     if (user && user.role) {
+      if (String(user.role).toLowerCase() === 'kasir') {
+        const now = new Date();
+        const pad = value => String(value).padStart(2, '0');
+        user.terakhir_login = `${pad(now.getDate())}-${pad(now.getMonth() + 1)}-${now.getFullYear()} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
+        await fsPromises.writeFile(usersPath, JSON.stringify(users, null, 2), 'utf8');
+      }
       akunAktif = { username: user.username, role: user.role };
       const redirect = user.role === 'kasir' ? 'html/beranda-kasir.html' : 'html/beranda.html';
       return { success: true, ...akunAktif, redirect };
@@ -222,6 +228,40 @@ ipcMain.handle('get-barang', async () => {
   ensureFileExists(filePath);
   const data = fs.readFileSync(filePath, 'utf-8');
   return data ? JSON.parse(data) : [];
+});
+
+ipcMain.handle('update-stock', async (event, payload) => {
+  const filePath = path.join(__dirname, 'data', 'barang.json');
+  try {
+    const id = String(payload?.id ?? '');
+    const quantity = Number(payload?.quantity);
+    const operation = payload?.operation;
+    if (!id || !Number.isInteger(quantity) || quantity < 1 || !['waste', 'restock'].includes(operation)) {
+      return { success: false, message: 'Data perubahan stok tidak valid.' };
+    }
+    const content = await fsPromises.readFile(filePath, 'utf8');
+    const items = content.trim() ? JSON.parse(content) : [];
+    if (!Array.isArray(items)) return { success: false, message: 'Format barang.json tidak valid.' };
+    const item = items.find(entry => String(entry.id) === id);
+    if (!item) return { success: false, message: 'Barang tidak ditemukan.' };
+    const currentStock = Number(item.stok || 0);
+    if (operation === 'waste' && quantity > currentStock) return { success: false, message: 'Jumlah basi melebihi stok tersedia.' };
+    const nextStock = operation === 'waste' ? currentStock - quantity : currentStock + quantity;
+    item.stok = nextStock;
+    item.stok_fisik = nextStock;
+    item.stok_sistem = nextStock;
+    await fsPromises.writeFile(filePath, JSON.stringify(items, null, 2), 'utf8');
+    const sessionUser = payload?.user || 'Sistem';
+    const sessionRole = payload?.role || 'owner';
+    const activity = operation === 'waste'
+      ? `Basi: Mengurangi ${quantity} ${item.nama} karena basi.`
+      : `Restock: Menambah ${quantity} stok untuk ${item.nama}.`;
+    await queueActivityLog(() => appendActivityLog(sessionUser, sessionRole, activity));
+    return { success: true, data: items };
+  } catch (error) {
+    console.error('Gagal memperbarui stok:', error);
+    return { success: false, message: 'Perubahan stok gagal disimpan.' };
+  }
 });
 
 ipcMain.handle('save-barang', async (event, barangInput) => {
@@ -273,6 +313,27 @@ ipcMain.handle('save-barang', async (event, barangInput) => {
 
   fs.writeFileSync(filePath, JSON.stringify(dataBarang, null, 2), 'utf-8');
   return { success: true, data: dataBarang };
+});
+
+// IPC: Menyimpan menu baru ke menu.json
+ipcMain.handle('save-menu', async (event, menuBaru) => {
+  try {
+    const filePath = path.join(__dirname, 'data', 'menu.json');
+    ensureFileExists(filePath, []);
+    const content = await fsPromises.readFile(filePath, 'utf8');
+    const dataMenu = content.trim() ? JSON.parse(content) : [];
+    if (!Array.isArray(dataMenu) || !menuBaru || typeof menuBaru !== 'object') {
+      return { success: false, message: 'Data menu tidak valid.' };
+    }
+    const id = menuBaru.id || `MN-${Date.now()}`;
+    const menuTersimpan = { ...menuBaru, id };
+    dataMenu.push(menuTersimpan);
+    await fsPromises.writeFile(filePath, JSON.stringify(dataMenu, null, 2), 'utf8');
+    return { success: true, data: menuTersimpan };
+  } catch (error) {
+    console.error('Gagal menyimpan menu:', error);
+    return { success: false, message: 'Menu gagal disimpan.' };
+  }
 });
 
 // IPC: Mengambil semua daftar menu untuk dicari berdasarkan ID
@@ -414,7 +475,10 @@ ipcMain.handle('ubah-pengguna', async (event, input) => {
     if (indeks < 0) return { success: false, message: 'Pengguna tidak ditemukan.' };
     if (pengguna.some((item, i) => i !== indeks && item.username.toLowerCase() === data.username.toLowerCase())) return { success: false, message: 'Nama pengguna sudah digunakan.' };
     const diubah = { username: data.username, role: data.role };
-    if (data.role === 'kasir') diubah.password = data.password || pengguna[indeks].password || 'kasir123';
+    if (data.role === 'kasir') {
+      diubah.password = data.password || pengguna[indeks].password || 'kasir123';
+      if (pengguna[indeks].terakhir_login) diubah.terakhir_login = pengguna[indeks].terakhir_login;
+    }
     pengguna[indeks] = diubah;
     await simpanPengguna(pengguna);
     return { success: true, data: diubah };

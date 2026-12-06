@@ -288,28 +288,31 @@ body {
    ========================================================================== */
 .table-container {
   width: 100%;
-  max-width: 1000px;
-  border-collapse: collapse;
+  max-width: none;
+  background-color: #FFFFFF;
+  border: 1px solid #E0E0E0;
+  border-radius: 12px;
+  overflow: hidden;
 }
 
 .custom-table {
   width: 100%;
-  border-collapse: separate;
-  border-spacing: 0;
+  border-collapse: collapse;
+  text-align: left;
 }
 
 /* Table Header Container */
 .custom-table thead tr {
-  background-color: var(--primary-table-bg);
-  box-shadow: 0px 4px 4px rgba(70, 186, 47, 0.25);
+  background-color: var(--primary-dark);
+  box-shadow: none;
 }
 
 .custom-table th {
   font-family: var(--font-poppins);
   font-size: 16px;
   font-weight: 500;
-  color: #000000;
-  padding: 16px 20px;
+  color: #FFFFFF;
+  padding: 14px 20px;
   text-align: left;
 }
 
@@ -327,14 +330,14 @@ body {
 
 /* Table Body Rows */
 .custom-table tbody tr {
-  border-bottom: 1px solid #000000;
+  border-bottom: 1px solid #E0E0E0;
 }
 
 .custom-table td {
   padding: 18px 20px;
   vertical-align: middle;
   font-family: var(--font-poppins);
-  border-bottom: 1px solid #000000;
+  border-bottom: 1px solid #E0E0E0;
 }
 
 .custom-table td:first-child {
@@ -395,8 +398,8 @@ body {
 }
 
 .btn-action-icon {
-  width: 42px;
-  height: 40px;
+  width: 34px;
+  height: 34px;
   border-radius: 6px;
   border: none;
   display: flex;

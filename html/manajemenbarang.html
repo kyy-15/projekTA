@@ -45,6 +45,8 @@
                     </div>
                     <div class="actions-right">
                         <button id="btnTambahBarang" class="btn-primary">+ Tambah Barang</button>
+                        <button id="btnBuangBasi" class="stock-action btn-danger" type="button">Buang Barang Basi</button>
+                        <button id="btnTambahStok" class="stock-action btn-success" type="button">Tambah Stok</button>
                         <select id="filterStatus" class="select-filter">
                             <option value="Semua">Semua</option>
                             <option value="Sesuai">Sesuai</option>
@@ -75,6 +77,27 @@
                     </table>
                 </div>
         </main>
+    </div>
+
+    <div id="modalBuangBasi" class="modal-overlay hidden">
+        <div class="modal-box stock-modal-box">
+            <h2>Buang Barang Basi</h2>
+            <form id="formBuangBasi">
+                <div class="form-group"><label for="barangBasi">Barang</label><select id="barangBasi" required></select></div>
+                <div class="form-group"><label for="jumlahBasi">Jumlah barang basi</label><input id="jumlahBasi" type="number" min="1" step="1" required></div>
+                <div class="modal-buttons"><button type="button" class="btn-cancel" data-close-stock> Batal </button><button type="submit" class="btn-submit">Simpan</button></div>
+            </form>
+        </div>
+    </div>
+    <div id="modalTambahStok" class="modal-overlay hidden">
+        <div class="modal-box stock-modal-box">
+            <h2>Tambah Stok</h2>
+            <form id="formTambahStok">
+                <div class="form-group"><label for="barangRestock">Barang</label><select id="barangRestock" required></select></div>
+                <div class="form-group"><label for="jumlahRestock">Jumlah stok masuk</label><input id="jumlahRestock" type="number" min="1" step="1" required></div>
+                <div class="modal-buttons"><button type="button" class="btn-cancel" data-close-stock> Batal </button><button type="submit" class="btn-submit">Simpan</button></div>
+            </form>
+        </div>
     </div>
 
     <!-- Modal Popup Box (Tambah / Edit) -->

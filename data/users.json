@@ -1,13 +1,15 @@
 [
   {
-    "username": "Dewi",
-    "password": "kasir123",
-    "role": "kasir"
+    "username": "dewi",
+    "role": "kasir",
+    "password": "dewi123",
+    "terakhir_login": "06-12-2026 22:42"
   },
   {
     "username": "Maya",
     "password": "kasir123",
-    "role": "kasir"
+    "role": "kasir",
+    "terakhir_login": "06-12-2026 22:34"
   },
   {
     "username": "Riski",
@@ -19,7 +21,7 @@
   },
   {
     "username": "Feri",
-    "role": "bersih"
+    "role": "petugas bersih bersih"
   },
   {
     "username": "Dani",

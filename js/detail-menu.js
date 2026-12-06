@@ -210,21 +210,10 @@ document.getElementById('btn-modal-save-item').addEventListener('click', () => {
   hitungHppDanMarginLive();
 });
 
-// 6. Fitur Ganti / Ulang Unggah Foto
+// 6. Fitur Ganti Foto dengan crop, zoom, dan pan
 const btnUbahFoto = document.getElementById('btn-ubah-foto');
 const detailInputFoto = document.getElementById('detail-input-foto');
-btnUbahFoto.addEventListener('click', () => detailInputFoto.click());
-detailInputFoto.addEventListener('change', (e) => {
-  const file = e.target.files[0];
-  if (file) {
-    const reader = new FileReader();
-    reader.onload = function (evt) {
-      dataMenuPenuh.gambar_base64 = evt.target.result;
-      detailImgPreview.style.backgroundImage = `url('${evt.target.result}')`;
-    };
-    reader.readAsDataURL(file);
-  }
-});
+setupMenuCropper({ inputId: 'detail-input-foto', triggerId: 'btn-ubah-foto', previewId: 'detail-img-preview', onSave: (result) => { if (dataMenuPenuh) dataMenuPenuh.gambar_base64 = result; } });
 
 // ==========================================
 // ACTION CRUD UTAMA: UPDATE DETAIL MENU

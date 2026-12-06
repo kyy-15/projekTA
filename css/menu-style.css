@@ -247,8 +247,11 @@
 
 /* Item Kotak Card Menu */
 .menu-card-item {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
     background-color: #ffffff;
-    border-radius: 8px;
+    border-radius: 12px;
     overflow: hidden;
     border: 1px solid #e0e0e0;
     transition: transform 0.2s, box-shadow 0.2s;
@@ -262,9 +265,39 @@
 
 .menu-card-thumb {
     width: 100%;
-    height: 170px;
-    background-color: #e0e0e0;
-    /* Placeholder warna abu-abu sesuai gambar */
+    height: 200px;
+    overflow: hidden;
+    border-radius: 12px 12px 0 0;
+    background: #dff5e8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.menu-card-thumb img {
+    display: block;
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.menu-card-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: #23804b;
+    background: linear-gradient(135deg, #e9faef, #ccefd9);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.menu-card-placeholder i {
+    font-size: 34px;
+    color: #35a866;
 }
 
 .menu-card-body {
@@ -276,6 +309,13 @@
     font-size: 14px;
     font-weight: 600;
     color: #2d3748;
+}
+
+.menu-card-category {
+    margin-top: 4px;
+    color: #718096;
+    font-size: 11px;
+    text-transform: capitalize;
 }
 
 .menu-card-price {

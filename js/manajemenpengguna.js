@@ -14,8 +14,13 @@ async function muatPengguna() {
 function tampilkanPengguna() {
   const tbody = document.getElementById('employeeTableBody');
   const pencarian = (document.getElementById('searchInput').value || '').toLowerCase();
-  tbody.innerHTML = daftarPengguna.filter(p => `${p.username} ${p.role}`.toLowerCase().includes(pencarian)).map((p, indeks) => `
-    <tr><td>${escapeHtml(p.username)}</td><td><span class="role-badge">${labelPeran[p.role] || escapeHtml(p.role)}</span></td><td class="last-login-cell">-</td><td><div class="status-container"><span class="status-dot"></span><span>Aktif</span></div></td><td><div class="action-group"><button class="btn-action-icon btn-edit" title="Edit" onclick="bukaEditPengguna(${indeks})">✎</button></div></td></tr>`).join('');
+  const penggunaTampil = daftarPengguna.filter(p => `${p.username} ${p.role}`.toLowerCase().includes(pencarian));
+  tbody.innerHTML = penggunaTampil.map((p) => {
+    const role = String(p.role || '').toLowerCase();
+    const terakhirLogin = role === 'kasir' && p.terakhir_login ? escapeHtml(p.terakhir_login) : '-';
+    const indeksAsli = daftarPengguna.indexOf(p);
+    return `<tr><td class="number-cell">${penggunaTampil.indexOf(p) + 1}</td><td>${escapeHtml(p.username)}</td><td><span class="role-badge">${labelPeran[role] || escapeHtml(p.role || '-')}</span></td><td class="last-login-cell">${terakhirLogin}</td><td><div class="status-container"><span class="status-dot"></span><span>Aktif</span></div></td><td><div class="action-group"><button class="btn-action-icon btn-edit" title="Edit" onclick="bukaEditPengguna(${indeksAsli})">✎</button></div></td></tr>`;
+  }).join('');
 }
 
 function filterTable() { tampilkanPengguna(); }
@@ -48,5 +53,5 @@ document.addEventListener('DOMContentLoaded', async () => {
   document.getElementById('addUserButton').addEventListener('click', bukaTambahPengguna);
   document.getElementById('searchInput').addEventListener('input', filterTable);
   document.getElementById('editUserModal').addEventListener('click', e => { if (e.target.id === 'editUserModal') tutupModalPengguna(); });
-  try { await muatPengguna(); } catch (error) { document.getElementById('employeeTableBody').innerHTML = `<tr><td colspan="5">${escapeHtml(error.message)}</td></tr>`; }
+  try { await muatPengguna();   } catch (error) { document.getElementById('employeeTableBody').innerHTML = `<tr><td colspan="6">${escapeHtml(error.message)}</td></tr>`; }
 });

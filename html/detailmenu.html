@@ -2,18 +2,14 @@
 <html lang="id">
 
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Es Pisang Ijo Oma - Detail Menu</title>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:;">
     <link rel="stylesheet" href="../css/app-theme.css">
-
-    <head>
-        <link rel="stylesheet" href="../css/app-theme.css">
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Es Pisang Ijo Oma - detail menu</title>
-        <!-- <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:;"> -->
-        <link rel="stylesheet" href="../css/sidebar.css">
-        <link rel="stylesheet" href="../fonts/all.min.css">
-        <link rel="stylesheet" href="../css/detailmenu.css">
-    </head>
+    <link rel="stylesheet" href="../css/sidebar.css">
+    <link rel="stylesheet" href="../fonts/all.min.css">
+    <link rel="stylesheet" href="../css/detailmenu.css">
 </head>
 
 <body class="beranda-body">
@@ -144,6 +140,16 @@
         </main>
     </div>
 
+    <div class="crop-modal" id="crop-modal" hidden>
+        <div class="crop-dialog" role="dialog" aria-modal="true" aria-labelledby="crop-title">
+            <h3 id="crop-title">Atur Foto Menu</h3>
+            <div class="crop-frame"><img id="crop-image" alt="Pratinjau foto menu"></div>
+            <label for="crop-zoom">Zoom</label>
+            <input id="crop-zoom" type="range" min="1" max="3" step="0.01" value="1">
+            <div class="crop-actions"><button type="button" id="crop-cancel">Batal</button><button type="button" id="crop-save">Gunakan Foto</button></div>
+        </div>
+    </div>
+
     <!-- POP-UP MODAL: SELEKSI TAMBAH BAHAN SAAT EDIT -->
     <div class="modal-overlay" id="detail-modal-bahan">
         <div class="modal-box">
@@ -172,6 +178,7 @@
             </div>
         </div>
     </div>
+    <script src="../js/cropper-menu.js"></script>
     <script src="../js/detail-menu.js"></script>
     <script src="../js/header.js"></script>
     <script src="../js/sidebar.js"></script>

@@ -101,20 +101,8 @@ selectVarian.addEventListener('change', () => {
   hitungHppDanMargin();
 });
 
-// 4. Manajemen Upload Foto Komponen
-btnTriggerUpload.addEventListener('click', () => inputFoto.click());
-inputFoto.addEventListener('change', (e) => {
-  const file = e.target.files[0];
-  if (file) {
-    const reader = new FileReader();
-    reader.onload = function(event) {
-      pathGambarMenu = event.target.result; // Menyimpan data URL base64 gambar
-      imgPreview.style.backgroundImage = `url('${pathGambarMenu}')`;
-      imgPreview.textContent = ''; // Hapus teks jika ada
-    };
-    reader.readAsDataURL(file);
-  }
-});
+// 4. Manajemen Upload Foto dengan crop dan zoom
+setupMenuCropper({ inputId: 'input-foto', triggerId: 'btn-trigger-upload', previewId: 'detail-img-preview', onSave: (result) => { pathGambarMenu = result; } });
 
 // 5. Interaksi Blok & Modal Resep Bahan Baku
 function bukaModalBahan() {
@@ -213,7 +201,9 @@ window.hapusBahanUtama = (index) => {
 const btnSimpanMenu = document.getElementById('btn-simpan-menu');
 btnSimpanMenu.addEventListener('click', async () => {
   const namaMenu = inputNamaMenu.value.trim();
-  const kategori = document.getElementById('input-kategori').value;
+  const kategoriSelect = document.getElementById('input-kategori');
+  const kategoriId = kategoriSelect.value;
+  const kategoriNama = kategoriSelect.options[kategoriSelect.selectedIndex]?.textContent.trim() || '';
   const deskripsi = document.getElementById('input-deskripsi').value;
   const hargaJual = parseFloat(inputHargaJual.value) || 0;
 
@@ -226,7 +216,8 @@ btnSimpanMenu.addEventListener('click', async () => {
   const payloadMenuBaru = {
     id: "MN-" + Date.now(),
     nama_menu: namaMenu,
-    kategori: kategori,
+    kategori: kategoriNama,
+    kategori_id: String(kategoriId),
     deskripsi: deskripsi,
     gambar_base64: pathGambarMenu,
     varian_data: {

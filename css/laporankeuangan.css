@@ -286,7 +286,6 @@ tbody tr:hover{background:#f8fbf9}
 }
 @media (max-width:860px){
   .app{flex-direction:column}
-  .sidebar{width:100%;padding:14px;border-right:0;border-bottom:1px solid #e4ece6}
   .brand{margin-bottom:12px}
   .nav{display:flex;flex-direction:row;overflow-x:auto;gap:6px;padding-bottom:6px}
   .nav li{margin-bottom:0}
@@ -305,7 +304,6 @@ tbody tr:hover{background:#f8fbf9}
   .app { height: 100vh; min-height: 0; }
 
   /* Sidebar */
-  .sidebar { height: 100vh; padding: 18px 12px; overflow: hidden; }
   .brand { margin: 0 8px 16px; font-size: 18px; }
   .brand-mark { width: 26px; height: 26px; }
   .nav li { margin-bottom: 0; }

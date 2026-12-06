@@ -29,12 +29,49 @@ const keteranganBarangInput = document.getElementById('keteranganBarang');
 // Array penampung data utama dari JSON
 let masterDataBarang = [];
 
+const modalBuangBasi = document.getElementById('modalBuangBasi');
+const modalTambahStok = document.getElementById('modalTambahStok');
+const barangBasiSelect = document.getElementById('barangBasi');
+const barangRestockSelect = document.getElementById('barangRestock');
+
+function renderStockOptions() {
+    const options = masterDataBarang.map(item => `<option value="${item.id}">${item.nama} (stok: ${Number(item.stok || 0)})</option>`).join('');
+    barangBasiSelect.innerHTML = options;
+    barangRestockSelect.innerHTML = options;
+}
+
+function closeStockModals() {
+    modalBuangBasi.classList.add('hidden');
+    modalTambahStok.classList.add('hidden');
+}
+
+async function submitStockChange(operation, select, quantityId) {
+    const quantity = Number(document.getElementById(quantityId).value);
+    if (!Number.isInteger(quantity) || quantity < 1) return alert('Jumlah harus berupa angka bulat minimal 1.');
+    const session = JSON.parse(sessionStorage.getItem('currentUser') || '{}');
+    const result = await barangAPI.updateStock({
+        id: select.value,
+        quantity,
+        operation,
+        user: session.username || session.user || 'Sistem',
+        role: session.role || 'owner'
+    });
+    if (!result?.success) return alert(result?.message || 'Perubahan stok gagal disimpan.');
+    masterDataBarang = result.data;
+    renderStockOptions();
+    renderTable(masterDataBarang);
+    closeStockModals();
+    document.getElementById(quantityId).value = '';
+    alert(operation === 'waste' ? 'Barang basi berhasil dicatat.' : 'Stok berhasil ditambahkan.');
+}
+
 // ==========================================
 // 1. Ambil Data dari Backend (Main Process)
 // ==========================================
 async function loadBarangData() {
     try {
         masterDataBarang = await barangAPI.getBarang();
+        renderStockOptions();
         renderTable(masterDataBarang);
     } catch (err) {
         console.error("Gagal mengambil data barang dari main.js:", err);
@@ -127,6 +164,12 @@ function renderTable(data) {
 
 // Event Listener Input Pencarian dan Filter Dropdown Status Opname
 searchInput.addEventListener('input', () => renderTable(masterDataBarang));
+
+document.getElementById('btnBuangBasi').addEventListener('click', () => { renderStockOptions(); modalBuangBasi.classList.remove('hidden'); });
+document.getElementById('btnTambahStok').addEventListener('click', () => { renderStockOptions(); modalTambahStok.classList.remove('hidden'); });
+document.querySelectorAll('[data-close-stock]').forEach(button => button.addEventListener('click', closeStockModals));
+document.getElementById('formBuangBasi').addEventListener('submit', event => { event.preventDefault(); submitStockChange('waste', barangBasiSelect, 'jumlahBasi'); });
+document.getElementById('formTambahStok').addEventListener('submit', event => { event.preventDefault(); submitStockChange('restock', barangRestockSelect, 'jumlahRestock'); });
 filterStatus.addEventListener('change', () => renderTable(masterDataBarang));
 
 // ==========================================

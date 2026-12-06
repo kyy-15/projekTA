@@ -8,6 +8,7 @@ const popup = document.getElementById('popup-kategori');
 const listMenu = document.getElementById('list-menu');
 const categoryContainer = document.getElementById('category');
 const inputKategoriSelect = document.getElementById('input-kategori');
+let categoryNameById = new Map();
 
 // --- INTEGRASI PENCARIAN TEKS ---
 document.addEventListener('DOMContentLoaded', () => {
@@ -29,6 +30,8 @@ document.addEventListener('DOMContentLoaded', () => {
 // --- FUNGSI UNTUK MERENDER TOMBOL FILTER DAN DROPDOWN KATEGORI ---
 function renderCategories(semuakategori) {
     if (!categoryContainer) return;
+
+    categoryNameById = new Map((semuakategori || []).map(kategori => [String(kategori.id), kategori.name]));
 
     // 1. Kosongkan daftar tombol filter lama agar tidak menumpuk ganda
     categoryContainer.innerHTML = '';
@@ -128,16 +131,25 @@ async function initDaftarMenu() {
             const card = document.createElement('div');
             card.className = 'menu-card-item';
             card.setAttribute('data-id', menu.id);
-            card.setAttribute('data-category', menu.kategori_id || ''); // Bind ID Kategori relasional
+            const kategoriId = menu.kategori_id ?? menu.kategoriId ?? '';
+            const kategoriNama = menu.kategori || menu.kategori_nama || categoryNameById.get(String(kategoriId)) || 'Umum';
+            card.setAttribute('data-category', String(kategoriId));
 
-            const gambarStyle = menu.gambar_base64 ? `background-image: url('${menu.gambar_base64}')` : '';
-            const hargaTeks = menu.harga_jual ? `Rp ${Math.round(menu.harga_jual).toLocaleString('id-ID')}` : 'Rp 0';
+            const gambarSrc = typeof menu.gambar_base64 === 'string' ? menu.gambar_base64.trim() : '';
+            const namaMenu = menu.nama_menu || menu.nama || 'Menu tanpa nama';
+            const kategoriMenu = menu.kategori || menu.kategori_nama || categoryNameById.get(String(kategoriId)) || 'Umum';
+            const harga = Number(menu.harga_jual ?? menu.harga ?? 0);
+            const hargaTeks = `Rp ${Number.isFinite(harga) ? Math.round(harga).toLocaleString('id-ID') : '0'}`;
 
-            // Bagian dalam kartu menu
             card.innerHTML = `
-                <div class="menu-card-thumb" style="${gambarStyle}"></div>
+                <div class="menu-card-thumb">
+                    ${gambarSrc
+                        ? `<img src="${gambarSrc}" alt="${namaMenu}">`
+                        : `<div class="menu-card-placeholder" aria-label="Gambar belum tersedia"><i class="fa-solid fa-utensils"></i><span>No Image</span></div>`}
+                </div>
                 <div class="menu-card-body">
-                    <div class="menu-card-name">${menu.nama_menu}</div>
+                    <div class="menu-card-name">${namaMenu}</div>
+                    <div class="menu-card-category">${kategoriMenu}</div>
                     <div class="menu-card-price">${hargaTeks}</div>
                 </div>
             `;
@@ -156,9 +168,11 @@ async function initDaftarMenu() {
     }
 }
 
-// Jalankan inisialisasi awal saat halaman dibuka pertama kali
-initDaftarMenu();
-initKategori();
+// Muat kategori terlebih dahulu agar nama kategori tersedia saat kartu menu dirender.
+(async () => {
+    await initKategori();
+    await initDaftarMenu();
+})();
 
 // --- EVENT LISTENER AKSES TOMBOL UI POPUP ---
 if (categoryBtn && popup) {

@@ -41,15 +41,57 @@ function tandaiMenuAktif() {
 
 function pasangHandlerLogout() {
     const logout = document.querySelector('#sidebar-container #btnLogout');
-    if (!logout) return;
+    const modal = document.querySelector('#sidebar-container #logoutConfirmModal');
+    const cancelButton = document.querySelector('#sidebar-container #cancelLogout');
+    const confirmButton = document.querySelector('#sidebar-container #confirmLogout');
+    if (!logout || !modal || !cancelButton || !confirmButton) return;
+
+    const tutupModal = () => {
+        modal.hidden = true;
+        document.body.style.overflow = '';
+    };
+
     logout.addEventListener('click', event => {
         event.preventDefault();
-        sessionStorage.removeItem('currentUser');
-        sessionStorage.removeItem('namaUser');
-        sessionStorage.removeItem('roleUser');
-        localStorage.removeItem('currentUser');
-        window.location.href = '../index.html';
+        modal.hidden = false;
+        document.body.style.overflow = 'hidden';
+        cancelButton.focus();
+    });
+
+    cancelButton.addEventListener('click', tutupModal);
+    modal.addEventListener('click', event => {
+        if (event.target === modal) tutupModal();
+    });
+
+    confirmButton.addEventListener('click', async () => {
+        confirmButton.disabled = true;
+        let session = {};
+        try {
+            session = JSON.parse(sessionStorage.getItem('currentUser') || '{}');
+        } catch {
+            session = {};
+        }
+
+        const nama = session.user || session.username || sessionStorage.getItem('namaUser') || 'Pengguna';
+        const peran = session.role || sessionStorage.getItem('roleUser') || 'sistem';
+        const aktivitas = `Logout: ${nama} (${peran}) telah keluar dari sistem.`;
+
+        try {
+            if (window.electronAPI?.logActivity) {
+                await window.electronAPI.logActivity(nama, peran, aktivitas);
+            }
+        } catch (error) {
+            console.error('Gagal mencatat aktivitas logout:', error);
+        } finally {
+            sessionStorage.removeItem('currentUser');
+            sessionStorage.removeItem('namaUser');
+            sessionStorage.removeItem('roleUser');
+            localStorage.removeItem('currentUser');
+            window.location.href = '../index.html';
+        }
     });
 }
+
+window.pasangHandlerLogout = pasangHandlerLogout;
 
 window.loadSidebar = loadSidebar;
