@@ -65,37 +65,72 @@
     }
 
     .product-card {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
       background: #fff;
       border: 1px solid var(--stroke);
       border-radius: 12px;
-      padding: 12px;
-      cursor: pointer
+      cursor: pointer;
+      transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
     }
 
     .product-card:hover {
       border-color: var(--primary);
-      box-shadow: var(--shadow)
+      box-shadow: var(--shadow);
+      transform: translateY(-2px)
+    }
+
+    .product-card-image,
+    .product-card img,
+    .product-placeholder {
+      width: 100%;
+      height: 150px;
     }
 
     .product-card img {
-      width: 100%;
-      height: 105px;
+      display: block;
       object-fit: cover;
-      border-radius: 8px;
-      background: #e8f8ed
     }
 
+    .product-placeholder {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 7px;
+      background: linear-gradient(135deg, #e8f8ed, #c8e6c9);
+      color: var(--primary-dark);
+      font-size: 26px;
+    }
+
+    .product-placeholder span { font-size: 11px; font-weight: 600; }
+    .product-card-body { padding: 12px; }
     .product-card h3 {
+      overflow: hidden;
+      margin: 0 0 4px;
       font-size: 14px;
-      margin: 10px 0 6px;
+      text-overflow: ellipsis;
+      white-space: nowrap;
       text-transform: capitalize
     }
-
-    .product-card p {
-      margin: 0;
-      color: var(--primary-dark);
-      font-weight: 600
+    .product-category { display: block; margin-bottom: 7px; color: #718096; font-size: 11px; }
+    .product-card p { margin: 0 0 10px; color: var(--primary-dark); font-weight: 600 }
+    .product-card-actions { display: flex; gap: 6px; }
+    .product-card-actions button {
+      flex: 1;
+      min-height: 32px;
+      padding: 6px 5px;
+      border: 0;
+      border-radius: 7px;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
     }
+    .add-product-btn { background: var(--primary); }
+    .add-topping-btn { background: var(--primary-dark); }
+    .product-card-actions button:hover { filter: brightness(.94); }
 
     .cart-card {
       background: #fff;

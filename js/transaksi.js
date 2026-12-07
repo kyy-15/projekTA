@@ -25,7 +25,7 @@ function saveStock() { localStorage.setItem(STOCK_KEY, JSON.stringify(state.stoc
 const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
 function productName(product) { return product.nama_menu || product.nama || product.name || 'Menu'; }
 function productPrice(product) { return Number(product.harga ?? product.harga_jual ?? product.price ?? 0); }
-function productImage(product) { return product.gambar || product.image || ''; }
+function productImage(product) { return product.gambar_base64 || product.gambar || product.image || ''; }
 function renderCategories(categories) {
   const names = ['Semua', ...categories.map(item => typeof item === 'string' ? item : item.name || item.nama || item.kategori).filter(Boolean)];
   document.getElementById('categories').innerHTML = [...new Set(names)].map(name => `<button class="category-btn ${name === state.category ? 'active' : ''}" data-category="${esc(name)}">${esc(name)}</button>`).join('');
@@ -33,7 +33,25 @@ function renderCategories(categories) {
 function renderProducts() {
   const query = document.getElementById('searchInput').value.trim().toLowerCase();
   const products = state.products.filter(product => (state.category === 'Semua' || String(product.kategori || '').toLowerCase() === state.category.toLowerCase()) && productName(product).toLowerCase().includes(query));
-  document.getElementById('productGrid').innerHTML = products.length ? products.map(product => `<article class="product-card" data-product-id="${esc(product.id)}">${productImage(product) ? `<img src="${esc(productImage(product))}" alt="${esc(productName(product))}">` : '<div class="product-placeholder"><i class="fa-solid fa-utensils"></i></div>'}<h3>${esc(productName(product))}</h3><p>${rupiah(productPrice(product))}</p></article>`).join('') : '<p>Menu tidak ditemukan.</p>';
+  document.getElementById('productGrid').innerHTML = products.length ? products.map(product => {
+    const image = productImage(product);
+    const category = product.kategori || product.kategori_nama || 'Umum';
+    return `<article class="product-card" data-product-id="${esc(product.id)}">
+      <div class="product-card-image">
+        ${image
+          ? `<img src="${esc(image)}" alt="${esc(productName(product))}">`
+          : '<div class="product-placeholder"><i class="fa-solid fa-utensils"></i><span>Gambar belum tersedia</span></div>'}
+      </div>
+      <div class="product-card-body">
+        <h3>${esc(productName(product))}</h3>
+        <small class="product-category">${esc(category)}</small>
+        <p>${rupiah(productPrice(product))}</p>
+        <div class="product-card-actions">
+          <button type="button" class="add-product-btn" data-action="add-product" data-product-id="${esc(product.id)}">Tambah</button>
+        </div>
+      </div>
+    </article>`;
+  }).join('') : '<p>Menu tidak ditemukan.</p>';
 }
 function addToCart(product) { const item = state.cart.find(entry => String(entry.id) === String(product.id)); if (item) item.qty += 1; else state.cart.push({ id: product.id, name: productName(product), price: productPrice(product), qty: 1, toppings: [] }); renderCart(); }
 function openToppingModal(menuId) { const menu = state.cart.find(item => String(item.id) === String(menuId)); if (!menu) return; const available = state.stock.filter(item => toppingCategory(item) && Number(item.stok || 0) > 0); document.getElementById('toppingList').innerHTML = available.length ? available.map(item => `<label class="topping-option"><span><strong>${esc(productName(item))}</strong><small>${rupiah(productPrice(item))} · stok ${Number(item.stok)}</small></span><input type="number" min="0" max="${Number(item.stok)}" value="0" data-topping-id="${esc(item.id)}"></label>`).join('') : '<p>Topping sedang tidak tersedia.</p>'; document.getElementById('toppingModal').dataset.menuId = menuId; document.getElementById('toppingModal').hidden = false; }
@@ -89,8 +107,20 @@ async function saveTransaction() { const customer = document.getElementById('cus
 document.addEventListener('click', event => {
   const category = event.target.closest('[data-category]');
   if (category) { state.category = category.dataset.category; renderCategories([...new Set(state.products.map(product => product.kategori).filter(Boolean))].map(name => ({ name }))); renderProducts(); return; }
+  const productAction = event.target.closest('[data-action="add-product"], [data-action="add-topping"]');
+  if (productAction) {
+    const product = state.products.find(item => String(item.id) === productAction.dataset.productId);
+    if (!product) return;
+    addToCart(product);
+    if (productAction.dataset.action === 'add-topping') openToppingModal(product.id);
+    return;
+  }
   const productCard = event.target.closest('[data-product-id]');
-  if (productCard) { const product = state.products.find(item => String(item.id) === productCard.dataset.productId); if (product) addToCart(product); return; }
+  if (productCard) {
+    const product = state.products.find(item => String(item.id) === productCard.dataset.productId);
+    if (product) addToCart(product);
+    return;
+  }
   const cartAction = event.target.closest('[data-action]');
   if (cartAction) { if (cartAction.dataset.action === 'topping') { openToppingModal(cartAction.dataset.id); return; } const item = state.cart.find(entry => String(entry.id) === cartAction.dataset.id); if (!item) return; if (cartAction.dataset.action === 'increase') { const stock = state.stock.find(entry => String(entry.id) === String(item.id)); if (Number(stock?.stok || 0) <= item.qty) return alert('Stok menu tidak mencukupi.'); item.qty += 1; } if (cartAction.dataset.action === 'decrease') item.qty -= 1; if (cartAction.dataset.action === 'delete' || item.qty < 1) state.cart = state.cart.filter(entry => String(entry.id) !== cartAction.dataset.id); renderCart(); }
 });

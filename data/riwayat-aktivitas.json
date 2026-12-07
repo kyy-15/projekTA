@@ -1119,5 +1119,29 @@
     "pengguna": "oma",
     "jabatan": "owner",
     "aktivitas": "Login ke dalam sistem"
+  },
+  {
+    "no": 128,
+    "tanggal": "2026-12-07",
+    "waktu": "21:10",
+    "pengguna": "dewi",
+    "jabatan": "kasir",
+    "aktivitas": "Login ke dalam sistem"
+  },
+  {
+    "no": 129,
+    "tanggal": "2026-12-07",
+    "waktu": "21:39",
+    "pengguna": "dewi",
+    "jabatan": "kasir",
+    "aktivitas": "Logout: dewi (kasir) telah keluar dari sistem."
+  },
+  {
+    "no": 130,
+    "tanggal": "2026-12-07",
+    "waktu": "21:39",
+    "pengguna": "oma",
+    "jabatan": "owner",
+    "aktivitas": "Login ke dalam sistem"
   }
 ]
