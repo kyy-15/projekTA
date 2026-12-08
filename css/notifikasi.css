@@ -155,40 +155,6 @@ body {
   text-align: center;
 }
 
-/* ==========================================================================
-   4. RESPONSIVE DESIGN
-   ========================================================================== */
-@media (max-width: 1024px) {
-  .main-wrapper {
-    padding: 24px;
-  }
-  .page-title {
-    font-size: 36px;
-  }
-  .filter-tab {
-    width: 140px;
-    height: 46px;
-    font-size: 18px;
-  }
-}
-
-@media (max-width: 768px) {
-  .app-container {
-    flex-direction: column;
-  }
-  .sidebar {
-    width: 100%;
-    border-right: none;
-    border-bottom: 1px solid var(--border-color);
-  }
-  .filter-container {
-    gap: 10px;
-  }
-  .filter-tab {
-    flex: 1 1 calc(50% - 10px);
-    min-width: 120px;
-  }
-}
 
 .main-wrapper { padding: 24px 40px; }
 .page-title { font-size: 32px; margin-bottom: 12px; }

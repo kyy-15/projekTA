@@ -1,5 +1,7 @@
 document.addEventListener('DOMContentLoaded', loadSidebar);
 
+let notificationBadgeRefreshInProgress = false;
+
 async function loadSidebar() {
     const container = document.getElementById('sidebar-container');
     if (!container) return;
@@ -24,10 +26,49 @@ async function loadSidebar() {
         container.innerHTML = await response.text();
         tandaiMenuAktif();
         pasangHandlerLogout();
+        await updateNotificationBadge();
+        startNotificationBadgeSync();
     } catch (error) {
         console.error(`Gagal memuat ${sidebarFile}:`, error);
         container.innerHTML = '<p class="sidebar-error">Sidebar gagal dimuat.</p>';
     }
+}
+
+async function updateNotificationBadge() {
+    const badge = document.querySelector('#sidebar-container .notification-badge');
+    if (!badge || notificationBadgeRefreshInProgress) return;
+
+    notificationBadgeRefreshInProgress = true;
+    try {
+        let items;
+        if (window.electronAPI?.getBarang) {
+            items = await window.electronAPI.getBarang();
+        } else {
+            const response = await fetch('../data/barang.json');
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+            items = await response.json();
+        }
+        if (!Array.isArray(items)) throw new Error('Format data barang tidak valid.');
+
+        const criticalStockCount = items.filter(item => {
+            const stock = Number(item.stok ?? item.stok_fisik ?? item.stok_sistem ?? 0);
+            const minimumStock = Number(item.minimal_stok ?? 0);
+            return Number.isFinite(stock) && Number.isFinite(minimumStock) &&
+                (stock === 0 || (stock > 0 && stock <= minimumStock));
+        }).length;
+        badge.textContent = String(criticalStockCount);
+    } catch (error) {
+        console.error('Gagal memperbarui badge notifikasi stok:', error);
+    } finally {
+        notificationBadgeRefreshInProgress = false;
+    }
+}
+
+function startNotificationBadgeSync() {
+    if (window.notificationBadgeSyncStarted) return;
+    window.notificationBadgeSyncStarted = true;
+    window.setInterval(updateNotificationBadge, 15000);
+    window.addEventListener('focus', updateNotificationBadge);
 }
 
 function tandaiMenuAktif() {

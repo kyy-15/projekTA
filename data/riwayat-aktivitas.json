@@ -1143,5 +1143,61 @@
     "pengguna": "oma",
     "jabatan": "owner",
     "aktivitas": "Login ke dalam sistem"
+  },
+  {
+    "no": 131,
+    "tanggal": "2026-12-08",
+    "waktu": "07:34",
+    "pengguna": "oma",
+    "jabatan": "owner",
+    "aktivitas": "Login ke dalam sistem"
+  },
+  {
+    "no": 132,
+    "tanggal": "2026-12-08",
+    "waktu": "07:47",
+    "pengguna": "oma",
+    "jabatan": "owner",
+    "aktivitas": "Restock: Menambah 10 stok untuk Tepung Beras."
+  },
+  {
+    "no": 133,
+    "tanggal": "2026-12-08",
+    "waktu": "08:15",
+    "pengguna": "oma",
+    "jabatan": "owner",
+    "aktivitas": "Logout: oma (owner) telah keluar dari sistem."
+  },
+  {
+    "no": 134,
+    "tanggal": "2026-12-08",
+    "waktu": "08:15",
+    "pengguna": "dewi",
+    "jabatan": "kasir",
+    "aktivitas": "Login ke dalam sistem"
+  },
+  {
+    "no": 135,
+    "tanggal": "2026-12-08",
+    "waktu": "08:16",
+    "pengguna": "dewi",
+    "jabatan": "kasir",
+    "aktivitas": "Logout: dewi (kasir) telah keluar dari sistem."
+  },
+  {
+    "no": 136,
+    "tanggal": "2026-12-08",
+    "waktu": "08:16",
+    "pengguna": "oma",
+    "jabatan": "owner",
+    "aktivitas": "Login ke dalam sistem"
+  },
+  {
+    "no": 137,
+    "tanggal": "2026-12-08",
+    "waktu": "08:24",
+    "pengguna": "oma",
+    "jabatan": "owner",
+    "aktivitas": "Basi: Mengurangi 40 Keju Parut karena basi."
   }
 ]

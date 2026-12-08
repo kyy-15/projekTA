@@ -286,8 +286,8 @@ body {
     white-space: nowrap;
 }
 
-.btn-danger { background-color: #dc3545; }
-.btn-success { background-color: #198754; }
+.btn-danger { background-color: var(--RED); }
+.btn-success { background-color: #f1c40f; }
 
 .stock-modal-box select,
 .stock-modal-box input {
