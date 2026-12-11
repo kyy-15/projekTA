@@ -19,7 +19,7 @@ function tampilkanPengguna() {
     const role = String(p.role || '').toLowerCase();
     const terakhirLogin = role === 'kasir' && p.terakhir_login ? escapeHtml(p.terakhir_login) : '-';
     const indeksAsli = daftarPengguna.indexOf(p);
-    return `<tr><td class="number-cell">${penggunaTampil.indexOf(p) + 1}</td><td>${escapeHtml(p.username)}</td><td><span class="role-badge">${labelPeran[role] || escapeHtml(p.role || '-')}</span></td><td class="last-login-cell">${terakhirLogin}</td><td><div class="status-container"><span class="status-dot"></span><span>Aktif</span></div></td><td><div class="action-group"><button class="btn-action-icon btn-edit" title="Edit" onclick="bukaEditPengguna(${indeksAsli})">✎</button></div></td></tr>`;
+    return `<tr><td class="number-cell">${penggunaTampil.indexOf(p) + 1}</td><td>${escapeHtml(p.username)}</td><td><span class="role-badge">${labelPeran[role] || escapeHtml(p.role || '-')}</span></td><td class="last-login-cell">${terakhirLogin}</td><td><div class="action-group"><button class="btn-action-icon btn-edit" title="Edit" onclick="bukaEditPengguna(${indeksAsli})">✎</button></div></td></tr>`;
   }).join('');
 }
 

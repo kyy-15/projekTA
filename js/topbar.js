@@ -9,8 +9,9 @@ class AppTopbar extends HTMLElement {
         <div class="header-right">
           <div class="user-profile">
             <div class="user-info">
-              <span class="user-name" id="topbar-nama">Memuat...</span>
-              <span class="user-role" id="topbar-peran">---</span>
+              <span class="user-name" id="topbar-nama" data-topbar-name>Memuat...</span>
+                            <span class="user-role" id="topbar-peran" data-topbar-role>---</span>
+                            <span id="liveDate" class="header-date" aria-hidden="true"></span>
             </div>
             <div class="user-avatar" id="topbar-avatar"></div>
           </div>
@@ -25,6 +26,7 @@ class AppTopbar extends HTMLElement {
       const nama = akun?.username || 'Pengguna';
       const peran = akun?.role || 'pengguna';
       this.querySelector('#topbar-nama').textContent = nama;
+            this.querySelector('#topbar-nama').id = 'headerUser';
       this.querySelector('#topbar-peran').textContent = peran;
       this.querySelector('#topbar-avatar').innerHTML = peran.toLowerCase() === 'owner'
         ? '<i class="fa-solid fa-user-tie" aria-hidden="true"></i>'

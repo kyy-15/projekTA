@@ -51,7 +51,6 @@ async function loadTransactions() { try { const result = await window.electronAP
 document.addEventListener('click', event => { const detail = event.target.closest('.detail-btn'); if (detail) window.location.href = `detail-transaksi.html?id=${detail.dataset.id}`; const page = event.target.closest('[data-page]'); if (page && !page.disabled) { currentPage = Number(page.dataset.page); render(); } });
 document.addEventListener('DOMContentLoaded', () => {
   ['searchInput', 'startDate', 'endDate'].forEach(id => document.getElementById(id)?.addEventListener('input', applyFilters));
-  document.getElementById('dateText').textContent = new Intl.DateTimeFormat('id-ID', { day: '2-digit', month: '2-digit', year: 'numeric' }).format(new Date()).replace(/\//g, '-');
   document.getElementById('exportPdf')?.addEventListener('click', () => exportReport('pdf'));
   document.getElementById('exportExcel')?.addEventListener('click', () => exportReport('xlsx'));
   loadTransactions();

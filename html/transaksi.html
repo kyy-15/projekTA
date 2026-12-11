@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="id">
 
 <head>
@@ -260,7 +260,7 @@
 <body data-role="kasir">
   <div class="page">
     <div id="sidebar-container"></div>
-    <main class="main-content">
+    <main class="main-content"><app-topbar></app-topbar>
       <header class="page-header">
         <div>
           <h1><i class="fa-solid fa-cash-register"></i> Transaksi</h1>
@@ -304,7 +304,8 @@
       <div class="modal-actions"><button type="button" class="category-btn" data-close-topping>Batal</button><button type="button" id="saveTopping" class="modal-primary">Simpan Topping</button></div>
     </div>
   </div>
-  <script src="../js/sidebar.js"></script>
+  <script src="../js/topbar.js" defer></script>
+<script src="../js/sidebar.js"></script>
   <script src="../js/transaksi.js"></script>
 </body>
 

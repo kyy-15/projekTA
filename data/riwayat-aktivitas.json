@@ -1199,5 +1199,69 @@
     "pengguna": "oma",
     "jabatan": "owner",
     "aktivitas": "Basi: Mengurangi 40 Keju Parut karena basi."
+  },
+  {
+    "no": 138,
+    "tanggal": "2026-12-08",
+    "waktu": "12:30",
+    "pengguna": "oma",
+    "jabatan": "owner",
+    "aktivitas": "Login ke dalam sistem"
+  },
+  {
+    "no": 139,
+    "tanggal": "2026-12-08",
+    "waktu": "12:51",
+    "pengguna": "oma",
+    "jabatan": "owner",
+    "aktivitas": "Logout: oma (owner) telah keluar dari sistem."
+  },
+  {
+    "no": 140,
+    "tanggal": "2026-12-08",
+    "waktu": "12:51",
+    "pengguna": "dewi",
+    "jabatan": "kasir",
+    "aktivitas": "Login ke dalam sistem"
+  },
+  {
+    "no": 141,
+    "tanggal": "2026-12-08",
+    "waktu": "12:52",
+    "pengguna": "dewi",
+    "jabatan": "kasir",
+    "aktivitas": "Logout: dewi (kasir) telah keluar dari sistem."
+  },
+  {
+    "no": 142,
+    "tanggal": "2026-12-08",
+    "waktu": "12:52",
+    "pengguna": "oma",
+    "jabatan": "owner",
+    "aktivitas": "Login ke dalam sistem"
+  },
+  {
+    "no": 143,
+    "tanggal": "2026-12-08",
+    "waktu": "06:46",
+    "pengguna": "oma",
+    "jabatan": "owner",
+    "aktivitas": "Login ke dalam sistem"
+  },
+  {
+    "no": 144,
+    "tanggal": "2026-12-10",
+    "waktu": "12:37",
+    "pengguna": "oma",
+    "jabatan": "owner",
+    "aktivitas": "Login ke dalam sistem"
+  },
+  {
+    "no": 145,
+    "tanggal": "2026-12-11",
+    "waktu": "16:47",
+    "pengguna": "oma",
+    "jabatan": "owner",
+    "aktivitas": "Login ke dalam sistem"
   }
 ]

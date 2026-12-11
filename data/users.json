@@ -3,32 +3,12 @@
     "username": "dewi",
     "role": "kasir",
     "password": "dewi123",
-    "terakhir_login": "08-12-2026 08:15"
+    "terakhir_login": "08-12-2026 12:51"
   },
   {
     "username": "Maya",
     "password": "kasir123",
     "role": "kasir",
     "terakhir_login": "06-12-2026 22:34"
-  },
-  {
-    "username": "Riski",
-    "role": "pembuat pesanan"
-  },
-  {
-    "username": "Rina",
-    "role": "pembuat pesanan"
-  },
-  {
-    "username": "Feri",
-    "role": "petugas bersih bersih"
-  },
-  {
-    "username": "Dani",
-    "role": "pengelola stok"
-  },
-  {
-    "username": "Ali",
-    "role": "pengelola stok"
   }
 ]

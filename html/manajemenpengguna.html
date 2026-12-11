@@ -6,7 +6,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pisang Ijo Omah - Manajemen Pengguna</title>
   <link rel="stylesheet" href="../fonts/all.min.css">
-  <link rel="stylesheet" href="../css/sidebar.css"><link rel="stylesheet" href="../css/app-theme.css"><link rel="stylesheet" href="../css/manajemenpengguna.css">
+  <link rel="stylesheet" href="../css/sidebar.css">
+  <link rel="stylesheet" href="../css/app-theme.css">
+  <link rel="stylesheet" href="../css/manajemenpengguna.css">
   <script>
     tailwind.config = {
       theme: {
@@ -28,7 +30,8 @@
         }
       }
     }
-  </script></head>
+  </script>
+</head>
 
 <body class="h-screen flex overflow-hidden bg-white">
 
@@ -38,12 +41,7 @@
     <div id="sidebar-container"></div>
 
     <!-- MAIN CONTENT AREA -->
-    <main class="main-wrapper flex-1 flex flex-col min-w-0 h-screen overflow-y-auto">
-
-      <!-- TOP HEADER -->
-      <header class="top-header" style="display: flex; align-items: center; gap: 16px;">
-        <h1>Manajemen Pengguna</h1>
-      </header>
+    <main class="main-wrapper flex-1 flex flex-col min-w-0 h-screen overflow-y-auto"><app-topbar></app-topbar>
 
       <!-- CONTENT BODY -->
       <section class="content-body">
@@ -62,7 +60,7 @@
         </div>
 
         <!-- TABLE SECTION TITLE -->
-        <h2 class="section-title">Akun Karyawan</h2>
+        <h2 class="section-title">Daftar Karyawan</h2>
 
         <!-- DATA TABLE -->
         <div class="table-container">
@@ -73,7 +71,6 @@
                 <th>Nama Karyawan</th>
                 <th>Peran</th>
                 <th>Terakhir Login</th>
-                <th>Status</th>
                 <th>Aksi</th>
               </tr>
             </thead>
@@ -84,8 +81,32 @@
       </section>
     </main>
 
-  </div><div class="modal-overlay" id="editUserModal"><div class="modal-card"><div class="modal-header"><h3 id="userModalTitle">Tambah Karyawan</h3><button class="btn-close" type="button" onclick="tutupModalPengguna()">&times;</button></div><form id="userForm"><div class="form-group"><label for="userName">Nama Karyawan</label><input class="form-control" id="userName" required></div><div class="form-group"><label for="userRole">Peran</label><select class="form-control" id="userRole" required><option value="kasir">Kasir</option><option value="pembuat pesanan">Pembuat pesanan</option><option value="bersih">Bersih</option><option value="pengelola stok">Pengelola stok</option></select></div><div class="form-group" id="passwordGroup"><label for="userPassword">Kata Sandi Kasir</label><input class="form-control" id="userPassword" type="password"></div><div id="userMessage" role="alert"></div><div class="modal-footer"><button class="btn-cancel" type="button" onclick="tutupModalPengguna()">Batal</button><button class="btn-submit" type="submit">Simpan</button></div></form></div></div>
+  </div>
+  <div class="modal-overlay" id="editUserModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="userModalTitle">Tambah Karyawan</h3><button class="btn-close" type="button"
+          onclick="tutupModalPengguna()">&times;</button>
+      </div>
+      <form id="userForm">
+        <div class="form-group"><label for="userName">Nama Karyawan</label><input class="form-control" id="userName"
+            required></div>
+        <div class="form-group"><label for="userRole">Peran</label><select class="form-control" id="userRole" required>
+            <option value="kasir">Kasir</option>
+            <option value="pembuat pesanan">Pembuat pesanan</option>
+            <option value="bersih">Bersih</option>
+            <option value="pengelola stok">Pengelola stok</option>
+          </select></div>
+        <div class="form-group" id="passwordGroup"><label for="userPassword">Kata Sandi Kasir</label><input
+            class="form-control" id="userPassword" type="password"></div>
+        <div id="userMessage" role="alert"></div>
+        <div class="modal-footer"><button class="btn-cancel" type="button"
+            onclick="tutupModalPengguna()">Batal</button><button class="btn-submit" type="submit">Simpan</button></div>
+      </form>
+    </div>
+  </div>
 
+  <script src="../js/topbar.js" defer></script>
   <script src="../js/sidebar.js"></script>
   <script src="../js/manajemenpengguna.js"></script>
 </body>

@@ -14,13 +14,11 @@
 <body>
   <div class="page">
     <div id="sidebar-container"></div>
+    <div class="content">
+      <app-topbar></app-topbar>
     <main class="main-content">
-      <header class="page-header">
-        <div>
-          <h1><i class="fa-solid fa-receipt"></i> Riwayat Transaksi</h1>
-          <p>Kelola dan pantau seluruh transaksi penjualan</p>
-        </div><span id="dateText"></span>
-      </header>
+      
+
       <section class="summary-grid">
         <article class="summary-card"><i class="fa-solid fa-money-bill-wave"></i>
           <div><small>Tunai</small><strong id="cashTotal">Rp 0</strong></div>
@@ -51,8 +49,10 @@
         <div class="table-footer"><span id="pageStatus"></span><div class="pagination" id="pagination"></div></div>
       </section>
     </main>
+    </div>
   </div>
-  <script src="../js/header.js"></script>
+  <script src="../js/topbar.js" defer></script>
+<script src="../js/header.js"></script>
   <script src="../js/sidebar.js"></script>
   <script src="../js/transaksi-owner.js"></script>
 </body>

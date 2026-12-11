@@ -96,7 +96,8 @@ body{
 
 
 /* MAIN */
-.main{flex:1;padding:28px 28px 40px;min-width:0;margin-left:260px}
+.main{flex:1;padding:28px 28px 40px;min-width:0;}
+.content{flex:1;min-width:0;margin-left:260px}
 .topbar{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
 .title{display:flex;gap:14px;align-items:center}
 .title h2{font-size:30px;font-weight:600}

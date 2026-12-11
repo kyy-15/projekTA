@@ -69,3 +69,21 @@ textarea {
 body { color: var(--teks); background: var(--bg); }
 a { color: inherit; }
 
+/* Shared topbar used by every application view. */
+.content-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--white);
+  padding: 12px 16px;
+  border-bottom: 1.8px solid var(--stroke);
+}
+.header-left, .header-right { display: flex; align-items: center; }
+.sub-brand { color: var(--primary); font-weight: 600; font-size: 16px; }
+.user-profile { display: flex; align-items: center; gap: 12px; }
+.user-info { display: flex; flex-direction: column; text-align: right; }
+.user-name { color: var(--teks); font-size: 14px; font-weight: 600; }
+.user-role { color: var(--input); font-size: 12px; text-transform: capitalize; }
+.user-avatar { width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background-color: var(--abu); color: var(--input); }
+.header-date { display: none; }
+
