@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="id">
 
 <head>
@@ -10,16 +10,92 @@
   <link rel="stylesheet" href="../fonts/all.min.css">
   <link rel="stylesheet" href="../css/transaksi.css">
   <style>
-    body { overflow: hidden; }
-    .main-content { margin-left: 260px; height: 100vh; overflow: hidden; padding: 24px 28px; }
-    .pos-layout { display: block; height: calc(100vh - 115px); overflow-y: auto; padding-right: 4px; }
-    .cart-card { position: fixed; z-index: 110; right: 0; top: 0; width: 380px; height: 100vh; border: 0; border-left: 1px solid var(--stroke); border-radius: 0; padding: 24px; display: flex; flex-direction: column; box-shadow: -4px 0 18px rgba(0,0,0,.06); }
-    .cart-items { flex: 1; min-height: 100px; max-height: none; overflow-y: auto; }
-    .product-placeholder { height: 105px; display: grid; place-items: center; border-radius: 8px; background: #e8f8ed; color: var(--primary); font-size: 28px; }
-    .cash-form { display: none; margin-top: 8px; }
-    .cash-form.visible { display: block; }
-    .cash-warning { color: #c0392b; font-size: 12px; min-height: 18px; }
-    @media (max-width: 900px) { body { overflow: auto; } .main-content { margin-right: 0; height: auto; overflow: visible; } .cart-card { position: relative; width: auto; height: auto; } }
+    body {
+      overflow: hidden;
+    }
+
+    .main-content {
+      margin-left: 260px;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .pos-layout {
+      display: block;
+      height: calc(100vh - 115px);
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .cart-card {
+      position: fixed;
+      z-index: 110;
+      right: 0;
+      top: 0;
+      width: 380px;
+      height: 100vh;
+      border: 0;
+      border-left: 1px solid var(--stroke);
+      border-radius: 0;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: -4px 0 18px rgba(0, 0, 0, .06);
+    }
+
+    .cart-items {
+      flex: 1;
+      min-height: 100px;
+      max-height: none;
+      overflow-y: auto;
+    }
+
+    .product-placeholder {
+      height: 105px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      background: #e8f8ed;
+      color: var(--primary);
+      font-size: 28px;
+    }
+
+    .cash-form {
+      display: none;
+      margin-top: 8px;
+    }
+
+    .cash-form.visible {
+      display: block;
+    }
+
+    .cash-warning {
+      color: #c0392b;
+      font-size: 12px;
+      min-height: 18px;
+    }
+
+    @media (max-width: 900px) {
+      body {
+        overflow: auto;
+      }
+
+      .main-content {
+        margin-right: 0;
+        height: auto;
+        overflow: visible;
+      }
+
+      .cart-card {
+        position: relative;
+        width: auto;
+        height: auto;
+      }
+    }
+
+    .contentagain {
+      padding: 28px 0 34px 28px;
+    }
 
     .pos-toolbar {
       display: flex;
@@ -104,8 +180,15 @@
       font-size: 26px;
     }
 
-    .product-placeholder span { font-size: 11px; font-weight: 600; }
-    .product-card-body { padding: 12px; }
+    .product-placeholder span {
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .product-card-body {
+      padding: 12px;
+    }
+
     .product-card h3 {
       overflow: hidden;
       margin: 0 0 4px;
@@ -114,9 +197,25 @@
       white-space: nowrap;
       text-transform: capitalize
     }
-    .product-category { display: block; margin-bottom: 7px; color: #718096; font-size: 11px; }
-    .product-card p { margin: 0 0 10px; color: var(--primary-dark); font-weight: 600 }
-    .product-card-actions { display: flex; gap: 6px; }
+
+    .product-category {
+      display: block;
+      margin-bottom: 7px;
+      color: #718096;
+      font-size: 11px;
+    }
+
+    .product-card p {
+      margin: 0 0 10px;
+      color: var(--primary-dark);
+      font-weight: 600
+    }
+
+    .product-card-actions {
+      display: flex;
+      gap: 6px;
+    }
+
     .product-card-actions button {
       flex: 1;
       min-height: 32px;
@@ -128,9 +227,18 @@
       font-weight: 600;
       cursor: pointer;
     }
-    .add-product-btn { background: var(--primary); }
-    .add-topping-btn { background: var(--primary-dark); }
-    .product-card-actions button:hover { filter: brightness(.94); }
+
+    .add-product-btn {
+      background: var(--primary);
+    }
+
+    .add-topping-btn {
+      background: var(--primary-dark);
+    }
+
+    .product-card-actions button:hover {
+      filter: brightness(.94);
+    }
 
     .cart-card {
       background: #fff;
@@ -233,20 +341,90 @@
       cursor: pointer
     }
 
-    .modal-backdrop { position: fixed; inset: 0; z-index: 300; display: grid; place-items: center; padding: 20px; background: rgba(15, 23, 42, .45); }
-    .modal-backdrop[hidden] { display: none; }
-    .topping-modal { width: min(520px, 100%); max-height: 85vh; overflow: auto; padding: 20px; background: #fff; border-radius: 14px; box-shadow: 0 12px 40px rgba(0,0,0,.2); }
-    .modal-header, .modal-actions, .topping-option { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-    .modal-header { border-bottom: 1px solid var(--stroke); padding-bottom: 12px; }
-    .modal-header h2 { margin: 0; }
-    .modal-close { border: 0; background: none; font-size: 26px; cursor: pointer; }
-    .topping-list { display: grid; gap: 10px; padding: 16px 0; }
-    .topping-option { padding: 12px; border: 1px solid var(--stroke); border-radius: 9px; }
-    .topping-option small { display: block; color: #718096; }
-    .topping-option input { width: 80px; padding: 8px; border: 1px solid var(--stroke); border-radius: 7px; }
-    .modal-primary { border: 0; border-radius: 8px; padding: 10px 14px; background: var(--primary); color: #fff; cursor: pointer; }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background: rgba(15, 23, 42, .45);
+    }
+
+    .modal-backdrop[hidden] {
+      display: none;
+    }
+
+    .topping-modal {
+      width: min(520px, 100%);
+      max-height: 85vh;
+      overflow: auto;
+      padding: 20px;
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, .2);
+    }
+
+    .modal-header,
+    .modal-actions,
+    .topping-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-header {
+      border-bottom: 1px solid var(--stroke);
+      padding-bottom: 12px;
+    }
+
+    .modal-header h2 {
+      margin: 0;
+    }
+
+    .modal-close {
+      border: 0;
+      background: none;
+      font-size: 26px;
+      cursor: pointer;
+    }
+
+    .topping-list {
+      display: grid;
+      gap: 10px;
+      padding: 16px 0;
+    }
+
+    .topping-option {
+      padding: 12px;
+      border: 1px solid var(--stroke);
+      border-radius: 9px;
+    }
+
+    .topping-option small {
+      display: block;
+      color: #718096;
+    }
+
+    .topping-option input {
+      width: 80px;
+      padding: 8px;
+      border: 1px solid var(--stroke);
+      border-radius: 7px;
+    }
+
+    .modal-primary {
+      border: 0;
+      border-radius: 8px;
+      padding: 10px 14px;
+      background: var(--primary);
+      color: #fff;
+      cursor: pointer;
+    }
+
     @media(max-width:900px) {
-      .pos-layout { 
+      .pos-layout {
         grid-template-columns: 1fr
       }
 
@@ -261,51 +439,62 @@
   <div class="page">
     <div id="sidebar-container"></div>
     <main class="main-content"><app-topbar></app-topbar>
-      <header class="page-header">
-        <div>
-          <h1><i class="fa-solid fa-cash-register"></i> Transaksi</h1>
-          <p>Input pesanan pelanggan</p>
-        </div><span id="dateText"></span>
-      </header>
-      <div class="pos-layout">
-        <section>
-          <div class="pos-toolbar"><input id="searchInput" type="search" placeholder="Search..." aria-label="Cari menu">
-          </div>
-          <div id="categories" class="categories"></div>
-          <div id="productGrid" class="product-grid"></div>
-        </section>
+      <div class="contentagain">
+        <header class="page-header">
+          <div>
+            <h1><i class="fa-solid fa-cash-register"></i> Transaksi</h1>
+            <p>Input pesanan pelanggan</p>
+          </div><span id="dateText"></span>
+        </header>
+        <div class="pos-layout">
+          <section>
+            <div class="pos-toolbar"><input id="searchInput" type="search" placeholder="Search..."
+                aria-label="Cari menu">
+            </div>
+            <div id="categories" class="categories"></div>
+            <div id="productGrid" class="product-grid"></div>
+          </section>
+        </div>
       </div>
-      
+
     </main>
     <aside class="cart-card">
-          <h2><i class="fa-solid fa-cart-shopping"></i> Keranjang Belanja</h2>
-          <div id="cartItems" class="cart-items">
-            <p>Keranjang masih kosong.</p>
-          </div><input id="customerName" placeholder="Nama Pelanggan"><input id="orderNote"
-            placeholder="Tambahan (catatan pesanan)">
-          <div class="totals">
-            <div class="total-row"><span>Subtotal</span><strong id="subtotal">Rp 0</strong></div>
-            <div class="total-row"><span>Pajak (10%)</span><strong id="tax">Rp 0</strong></div>
-            <div class="total-row"><span>Biaya Admin</span><strong id="adminFee">Rp 0</strong></div>
-            <div class="total-row grand"><span>Grand Total</span><strong id="grandTotal">Rp 0</strong></div>
-          </div>
-          <p>Metode Pembayaran</p>
-          <div id="paymentMethods" class="payment-buttons"><button class="pay-btn"
-              data-method="QRIS">QRIS</button><button class="pay-btn" data-method="Transfer">Transfer</button><button
-              class="pay-btn" data-method="Tunai">Tunai</button></div>
-          <div id="cashForm" class="cash-form"><label for="cashReceived">Uang Tunai Pelanggan</label><input id="cashReceived" type="number" min="0" step="1000" placeholder="Masukkan nominal uang"><div id="changeAmount">Kembalian: Rp 0</div><div id="cashWarning" class="cash-warning" role="alert"></div></div>
-          <button id="payButton">Bayar</button>
-        </aside>
+      <h2><i class="fa-solid fa-cart-shopping"></i> Keranjang Belanja</h2>
+      <div id="cartItems" class="cart-items">
+        <p>Keranjang masih kosong.</p>
+      </div><input id="customerName" placeholder="Nama Pelanggan"><input id="orderNote"
+        placeholder="Tambahan (catatan pesanan)">
+      <div class="totals">
+        <div class="total-row"><span>Subtotal</span><strong id="subtotal">Rp 0</strong></div>
+        <div class="total-row"><span>Pajak (10%)</span><strong id="tax">Rp 0</strong></div>
+        <div class="total-row"><span>Biaya Admin</span><strong id="adminFee">Rp 0</strong></div>
+        <div class="total-row grand"><span>Grand Total</span><strong id="grandTotal">Rp 0</strong></div>
+      </div>
+      <p>Metode Pembayaran</p>
+      <div id="paymentMethods" class="payment-buttons"><button class="pay-btn" data-method="QRIS">QRIS</button><button
+          class="pay-btn" data-method="Transfer">Transfer</button><button class="pay-btn"
+          data-method="Tunai">Tunai</button></div>
+      <div id="cashForm" class="cash-form"><label for="cashReceived">Uang Tunai Pelanggan</label><input
+          id="cashReceived" type="number" min="0" step="1000" placeholder="Masukkan nominal uang">
+        <div id="changeAmount">Kembalian: Rp 0</div>
+        <div id="cashWarning" class="cash-warning" role="alert"></div>
+      </div>
+      <button id="payButton">Bayar</button>
+    </aside>
   </div>
   <div id="toppingModal" class="modal-backdrop" hidden>
     <div class="topping-modal" role="dialog" aria-modal="true" aria-labelledby="toppingModalTitle">
-      <div class="modal-header"><h2 id="toppingModalTitle">Tambah Topping</h2><button type="button" class="modal-close" data-close-topping>&times;</button></div>
+      <div class="modal-header">
+        <h2 id="toppingModalTitle">Tambah Topping</h2><button type="button" class="modal-close"
+          data-close-topping>&times;</button>
+      </div>
       <div id="toppingList" class="topping-list"></div>
-      <div class="modal-actions"><button type="button" class="category-btn" data-close-topping>Batal</button><button type="button" id="saveTopping" class="modal-primary">Simpan Topping</button></div>
+      <div class="modal-actions"><button type="button" class="category-btn" data-close-topping>Batal</button><button
+          type="button" id="saveTopping" class="modal-primary">Simpan Topping</button></div>
     </div>
   </div>
   <script src="../js/topbar.js" defer></script>
-<script src="../js/sidebar.js"></script>
+  <script src="../js/sidebar.js"></script>
   <script src="../js/transaksi.js"></script>
 </body>
 

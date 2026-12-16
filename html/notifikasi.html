@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="id">
 
 <head>
@@ -9,32 +9,12 @@
   <link rel="stylesheet" href="../css/sidebar.css">
   <link rel="stylesheet" href="../css/app-theme.css">
   <link rel="stylesheet" href="../css/notifikasi.css">
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            brand: {
-              green: '#1DDB5C',
-              darkGreen: '#13903D',
-              activeBg: '#97F2B5',
-              lightBg: 'rgba(29, 219, 92, 0.25)',
-              badgeRed: '#F44336'
-            },
-            darkText: '#1F374C'
-          },
-          fontFamily: {
-            inter: ['Inter', 'sans-serif'],
-            poppins: ['Poppins', 'sans-serif'],
-            quicksand: ['Quicksand', 'sans-serif']
-          }
-        }
-      }
-    }
-  </script>
 
   <!-- Gaya tanggal notifikasi -->
   <style>
+    .content{
+      padding: 28px 34px;
+    }
     .notification-head {
       display: flex;
       justify-content: space-between;
@@ -66,28 +46,24 @@
   <div id="sidebar-container"></div>
 
   <!-- MAIN CONTENT AREA -->
-  <main class="main-wrapper flex-1 overflow-y-auto p-6 md:p-12"><app-topbar></app-topbar>
-
-    <!-- PAGE HEADER TITLE -->
-    <h1 class="page-title">Notifikasi</h1>
-    <div class="title-divider"></div>
-
+  <main class="main-wrapper "><app-topbar></app-topbar>
     <!-- FILTER TABS -->
-    <div class="filter-container">
-      <button class="filter-tab active" type="button" data-filter="semua">Semua</button>
-      <button class="filter-tab" type="button" data-filter="Stok Menipis">Stok Menipis</button>
-      <button class="filter-tab" type="button" data-filter="Stok Habis">Stok Habis</button>
+    <div class="content">
+      <div class="filter-container">
+        <button class="filter-tab active" type="button" data-filter="semua">Semua</button>
+        <button class="filter-tab" type="button" data-filter="Stok Menipis">Stok Menipis</button>
+        <button class="filter-tab" type="button" data-filter="Stok Habis">Stok Habis</button>
+      </div>
+
+      <!-- NOTIFICATIONS CARDS LIST -->
+      <div class="notifications-list" id="notificationsList" aria-live="polite"></div>
+
+      <div class="no-notifications" id="noNotifications">Tidak ada notifikasi dalam kategori ini.</div>
     </div>
-
-    <!-- NOTIFICATIONS CARDS LIST -->
-    <div class="notifications-list" id="notificationsList" aria-live="polite"></div>
-
-    <div class="no-notifications" id="noNotifications">Tidak ada notifikasi dalam kategori ini.</div>
-
   </main>
 
   <script src="../js/topbar.js" defer></script>
-<script src="../js/notifikasi.js"></script>
+  <script src="../js/notifikasi.js"></script>
 
   <script src="../js/sidebar.js"></script>
 </body>

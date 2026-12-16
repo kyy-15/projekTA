@@ -48,8 +48,8 @@ body {
   flex: 1;
   display: flex;
   flex-direction: column;
-  padding: 40px 60px;
   overflow-y: auto;
+  padding: 0;
   margin-left: 260px;
 }
 
@@ -156,7 +156,6 @@ body {
 }
 
 
-.main-wrapper { padding: 24px 40px; }
 .page-title { font-size: 32px; margin-bottom: 12px; }
 .title-divider { margin-bottom: 16px; }
 .filter-container { margin-bottom: 20px; }
